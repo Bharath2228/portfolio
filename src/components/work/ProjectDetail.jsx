@@ -1,7 +1,15 @@
 import React from 'react'
 import { Link, useParams } from 'react-router-dom'
-import './project-detail.css'
+import '../shared/detail.css'
 import { allProjects } from './Data'
+import DetailNext from '../shared/DetailNext'
+
+const BackLink = () => (
+    <Link to="/#projects" className="detail__back">
+        <i className="bx bx-left-arrow-alt" aria-hidden="true"></i>
+        Back to projects
+    </Link>
+)
 
 const ProjectDetail = () => {
     const { id } = useParams()
@@ -9,66 +17,75 @@ const ProjectDetail = () => {
 
     if (!project) {
         return (
-            <section className="section">
-                <div className="container project-detail">
-                    <Link to="/#projects" className="project-detail__back">
-                        <i className="bx bx-left-arrow-alt" aria-hidden="true"></i>
-                        Back to projects
-                    </Link>
-                    <h1 className="project-detail__title">Project not found</h1>
+            <section className="section detail">
+                <div className="container">
+                    <BackLink />
+                    <header className="detail__head">
+                        <h1 className="detail__title">Project not found</h1>
+                        <p className="detail__lead">There is no project at this address. The full list is on the home page.</p>
+                    </header>
                 </div>
             </section>
         )
     }
 
-    const image = project.media?.image || project.image
+    const media = project.media?.gif || project.media?.image || project.image
     const meta = project.organisation || project.category
+    const wide = project.mediaLayout === 'wide'
 
     return (
-        <section className="section">
-            <div className="container project-detail">
-                <Link to="/#projects" className="project-detail__back">
-                    <i className="bx bx-left-arrow-alt" aria-hidden="true"></i>
-                    Back to projects
-                </Link>
+        <article className="section detail">
+            <div className="container">
+                <BackLink />
 
-                {image && (
-                    <div className="project-detail__media">
-                        <img src={image} alt={`${project.title} preview`} className="project-detail__img" />
-                    </div>
-                )}
+                {/* Title block beside the media, so a screenshot or demo never
+                    fills the whole screen. The looping demo wins over the still. */}
+                <div className={media ? `detail__intro${wide ? " detail__intro--stacked" : ""}` : undefined}>
+                    <header className="detail__head">
+                        <p className="detail__meta">{meta}</p>
+                        <h1 className="detail__title">{project.title}</h1>
+                        <p className="detail__lead">{project.description || project.summary}</p>
 
-                <p className="project-detail__meta">{meta}</p>
-                <h1 className="project-detail__title">{project.title}</h1>
-                <p className="project-detail__description">{project.description || project.summary}</p>
-
-                {(project.demo || project.github) && (
-                    <div className="project-detail__links">
-                        {project.demo && (
-                            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-detail__btn project-detail__btn--primary">
-                                Live demo
-                            </a>
+                        {(project.demo || project.github) && (
+                            <div className="detail__links">
+                                {project.demo && (
+                                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn">
+                                        Live demo
+                                        <i className="bx bx-right-arrow-alt" aria-hidden="true"></i>
+                                    </a>
+                                )}
+                                {project.github && (
+                                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                                        <i className="bx bxl-github" aria-hidden="true"></i>
+                                        Source on GitHub
+                                    </a>
+                                )}
+                            </div>
                         )}
-                        {project.github && (
-                            <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-detail__btn">
-                                Source on GitHub
-                            </a>
-                        )}
-                    </div>
-                )}
+                    </header>
 
-                {project.media?.gif && (
-                    <img
-                        src={project.media.gif}
-                        alt={`Looping demo of ${project.title}`}
-                        className="project-detail__gif"
-                        loading="lazy"
-                    />
-                )}
+                    {media && (
+                        <a
+                            href={media}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="detail__media detail__media--side"
+                            aria-label={`Open the ${project.title} ${project.media?.gif ? "demo" : "screenshot"} at full size`}
+                        >
+                            <img
+                                src={media}
+                                alt={project.media?.gif ? `Looping demo of ${project.title}` : `${project.title} preview`}
+                            />
+                            <span className="detail__zoom" aria-hidden="true">
+                                <i className="bx bx-expand-alt"></i> View full size
+                            </span>
+                        </a>
+                    )}
+                </div>
 
                 {project.specs && (
-                    <>
-                        <h2 className="project-detail__subhead">Specs</h2>
+                    <section className="detail__row">
+                        <h2 className="detail__label">Specs</h2>
                         <dl className="spec">
                             {project.specs.map((spec) => (
                                 <div className="spec__row" key={spec.label}>
@@ -77,54 +94,56 @@ const ProjectDetail = () => {
                                 </div>
                             ))}
                         </dl>
-                    </>
+                    </section>
                 )}
 
                 {project.features && (
-                    <>
-                        <h2 className="project-detail__subhead">Features</h2>
-                        <ul className="project-detail__features">
+                    <section className="detail__row">
+                        <h2 className="detail__label">Features</h2>
+                        <ul className="points">
                             {project.features.map((feature) => (
                                 <li key={feature}>{feature}</li>
                             ))}
                         </ul>
-                    </>
+                    </section>
                 )}
 
                 {project.gallery && (
-                    <>
-                        <h2 className="project-detail__subhead">Inside the app</h2>
+                    <section className="detail__row">
+                        <h2 className="detail__label">Inside the app</h2>
                         <div className="screens">
                             {project.gallery.map((item, index) => (
                                 <div className="screens__row" key={item.image}>
-                                    <div className="screens__index" aria-hidden="true">
-                                        {String(index + 1).padStart(2, '0')}
-                                    </div>
                                     <div className="screens__media">
-                                        <img src={item.image} alt={item.label || project.title} className="screens__img" />
+                                        <img src={item.image} alt={item.label || project.title} className="screens__img" loading="lazy" />
                                     </div>
                                     <div className="screens__copy">
+                                        <span className="screens__index" aria-hidden="true">
+                                            {String(index + 1).padStart(2, '0')}
+                                        </span>
                                         {item.label && <h3 className="screens__label">{item.label}</h3>}
                                         {item.caption && <p className="screens__text">{item.caption}</p>}
                                     </div>
                                 </div>
                             ))}
                         </div>
-                    </>
+                    </section>
                 )}
 
                 {project.techStack && (
-                    <>
-                        <h2 className="project-detail__subhead">Tech stack</h2>
-                        <ul className="project-detail__tags">
+                    <section className="detail__row">
+                        <h2 className="detail__label">Tech stack</h2>
+                        <ul className="chips">
                             {project.techStack.map((tech) => (
-                                <li key={tech}>{tech}</li>
+                                <li className="chip" key={tech}>{tech}</li>
                             ))}
                         </ul>
-                    </>
+                    </section>
                 )}
+
+                <DetailNext current={`/projects/${project.id}`} />
             </div>
-        </section>
+        </article>
     )
 }
 

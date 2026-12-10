@@ -1,77 +1,54 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import "./home.css";
-import HeroImg from "../../assets/Profile-Pic-Cropped.webp";
+import CellPhoto from "../../assets/wlri-cobot-arm.jpg";
 
 export const Home = () => {
-  // Fixed to the viewport, not the hero section: if the hero's own content
-  // ever ends up taller than the screen (a small laptop window, a long
-  // name/role stack), a cue positioned at the section's bottom edge would
-  // be pushed below the fold with it - the opposite of what it's for.
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <section className="hero" id="top">
-      <div className="hero__glow" aria-hidden="true"></div>
-
-      <div className="hero__container container">
+      <div className="hero__grid container">
         <div className="hero__text">
-          <h1 className="hero__name">Bharath Prakash</h1>
-          <p className="hero__role">Robotics software engineer</p>
+          <p className="hero__eyebrow">Robotics Software Engineer</p>
 
-          <p className="hero__subtitle">
-            M.Sc. Communication and Media Engineering, Hochschule Offenburg
+          <h1 className="hero__title">Bharath Prakash</h1>
+
+          <p className="hero__sub">
+            I build real-time ROS 2 control, motion planning and perception for
+            industrial robot arms.
           </p>
 
-          <div className="hero__links">
-            <a
-              href="https://github.com/Bharath2228"
-              target="_blank"
-              rel="noreferrer"
-              className="hero__link"
-            >
-              <i className="uil uil-github-alt" aria-hidden="true"></i>
-              GitHub
+          <div className="hero__actions">
+            <a href="#projects" className="btn">
+              View projects <ArrowRight size={18} weight="bold" aria-hidden="true" />
             </a>
-            <a
-              href="https://www.linkedin.com/in/bharath-prakash-450596263/"
-              target="_blank"
-              rel="noreferrer"
-              className="hero__link"
-            >
-              <i className="uil uil-linkedin" aria-hidden="true"></i>
-              LinkedIn
-            </a>
-            <a href="mailto:prakashbharath28@gmail.com" className="hero__link">
-              <i className="uil uil-envelope" aria-hidden="true"></i>
-              Email
-            </a>
+            <a href="mailto:prakashbharath28@gmail.com" className="btn btn--ghost">Email me</a>
+            <span className="hero__socials">
+              <a href="https://github.com/Bharath2228" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <GithubLogo size={22} />
+              </a>
+              <a href="https://www.linkedin.com/in/bharath-prakash-450596263/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                <LinkedinLogo size={22} />
+              </a>
+            </span>
           </div>
         </div>
 
-        <div className="hero__portrait">
+        <figure className="hero__media">
           <img
-            src={HeroImg}
-            alt="Bharath Prakash - Robotics Software Engineer"
-            className="hero__portrait-img"
+            src={CellPhoto}
+            alt="Kassow KR1410 cobot in the Work-Life Robotics Institute cell"
+            className="hero__img"
+            fetchpriority="high"
           />
-        </div>
+          <figcaption className="hero__caption">
+            <span>Kassow KR1410 cell, Work-Life Robotics Institute</span>
+            <Link to="/experience/work-life-robotics" className="hero__caption-link">
+              See the robot cell <ArrowRight size={14} weight="bold" aria-hidden="true" />
+            </Link>
+          </figcaption>
+        </figure>
       </div>
-
-      <a
-        href="#experience"
-        className={`hero__scroll-cue${scrolled ? " hero__scroll-cue--hidden" : ""}`}
-        aria-label="Scroll down to Experience"
-      >
-        <span>Scroll</span>
-        <i className="uil uil-arrow-down" aria-hidden="true"></i>
-      </a>
     </section>
   );
 };

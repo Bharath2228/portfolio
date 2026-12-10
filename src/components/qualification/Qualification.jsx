@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from '@phosphor-icons/react';
 import "./timeline.css";
-import WlriCellThumb from "../../assets/wlri-cobot-arm.jpg";
+import SectionHead from "../shared/SectionHead";
+import Reveal from "../shared/Reveal";
 
 const treeNodes = [
   {
@@ -11,16 +13,15 @@ const treeNodes = [
     place: "Offenburg, Germany",
     period: "Mar 2026 - Present",
     isCurrent: true,
-    branch: "robotics",
-    branchLabel: "feat/ros2-cobot-stack",
+    summary: "Building the real-time ROS 2 control and motion-planning stack for a 7-DoF Kassow cobot, plus a vision-guided pick-and-place application.",
+    tags: ["ROS 2", "ros2_control", "MoveIt 2", "C++", "PyTorch"],
     points: [
-      "Real-time ROS 2 stack for a 7-DoF cobot (Kassow KR1410) at 250 Hz, using the robot's native API",
-      "ros2_control hardware interface in C++ with position, velocity and acceleration commands, and digital I/O",
-      "MoveIt 2 planning with OMPL and Pilz, tuned TOTG and Ruckig trajectory smoothing",
-      "Deployed a pick-and-place application with 80+ taught waypoints, syncing gripper I/O with an analog distance sensor for object detection",
+      "Real-time ROS 2 stack for a 7-DoF cobot (Kassow KR1410) at 250 Hz, with a ros2_control hardware interface in C++ against the robot's native KORD API",
+      "MoveIt 2 planning with OMPL and Pilz, tuned TOTG and Ruckig trajectory smoothing, plus a custom safety plugin that checks a planned trajectory's TCP speed before it runs",
+      "Ran the control thread at 250 Hz with SCHED_FIFO scheduling, mlockall and CPU DMA latency pinning, using lock-free buffers to keep robot communication jitter-free",
+      "Deployed a pick-and-place application with 60+ taught waypoints, syncing gripper I/O with camera-based object detection",
+      "Trained a PyTorch ResNet18 model to predict grasp points from camera images, cutting grasp error from 120mm to 10mm RMS by cleaning corrupted training labels and adding an active-learning loop",
     ],
-    tags: ["ROS 2", "ros2_control", "MoveIt 2", "C++", "Kinematics", "7-DoF Cobot", "Pick & Place"],
-    thumbnail: WlriCellThumb,
     detailHref: "/experience/work-life-robotics",
   },
   {
@@ -30,46 +31,44 @@ const treeNodes = [
     place: "Offenburg, Germany",
     period: "Mar 2026 - Aug 2026",
     isCurrent: false,
-    branch: "research",
-    branchLabel: "feat/biomechanics-pipeline",
+    summary: "Built Storage Scout, a PyQt6 and SQLite tool for auditing research data, and worked on a shared HDF5 schema for motion-capture and sensor data.",
+    tags: ["Python", "PyQt6", "SQLite", "HDF5"],
     points: [
-      "Contributed to a unified HDF5 schema for force plate, motion capture, IMU and EMG data",
+      "Contributed to a unified HDF5 schema for force plate, motion capture, IMU and EMG data, including coordinate-frame calibration for shared research pipelines",
       "Built Storage Scout, a PyQt6 and SQLite tool to audit research data across local, NAS and network drives",
       "Designed its concurrent scanning engine with producer-consumer thread queues, batched SQLite transactions and WAL journaling to keep the UI responsive on large datasets",
+      "Set up local agentic AI development environments (Codex, LM Studio) for privacy-conscious code generation and debugging",
     ],
-    tags: ["Python", "PyQt6", "SQLite", "HDF5", "Sensor Pipelines", "Concurrency"],
   },
   {
-    id: "boeing-swe-2",
-    role: "Software Engineer II",
+    id: "boeing",
     org: "Boeing, International Space Station Program",
     place: "Bengaluru, India",
-    period: "Jun 2025 - Aug 2025",
+    period: "Aug 2023 - Aug 2025",
     isCurrent: false,
-    branch: "aerospace",
-    branchLabel: "flight/iss-migration-v2",
-    points: [
-      "Cross-platform desktop tool that packaged and extended migration scripts, cutting manual work by 99%",
-      "Parallelised migration processes on HPC infrastructure to accelerate large-scale data transfers",
-      "Developed Python-based validation and monitoring tools that ensured 100% data integrity during migration",
+    role: "Software Engineer I → II",
+    summary: "Automated large database migrations and modernised legacy tools for the International Space Station program. Promoted to Software Engineer II in 2025.",
+    tags: ["Python", "MySQL", "MSSQL", "HPC"],
+    positions: [
+      {
+        role: "Software Engineer II",
+        period: "Jun 2025 - Aug 2025",
+        points: [
+          "Cross-platform desktop tool that packaged and extended migration scripts, cutting manual work by 99%",
+          "Parallelised migration processes on HPC infrastructure to accelerate large-scale data transfers",
+          "Developed Python-based validation and monitoring tools that ensured 100% data integrity during migration",
+        ],
+      },
+      {
+        role: "Software Engineer I",
+        period: "Aug 2023 - Jun 2025",
+        points: [
+          "Automated MSSQL-to-MySQL migration with Python, cutting manual effort by 90%",
+          "Modernised a legacy VB6 application into a Python desktop application",
+          "Converted roughly 10,000 lines of T-SQL across 15 scripts into MySQL stored procedures",
+        ],
+      },
     ],
-    tags: ["Python", "HPC", "Desktop Architecture", "Data Integrity"],
-  },
-  {
-    id: "boeing-swe-1",
-    role: "Software Engineer I",
-    org: "Boeing, International Space Station Program",
-    place: "Bengaluru, India",
-    period: "Aug 2023 - Jun 2025",
-    isCurrent: false,
-    branch: "aerospace",
-    branchLabel: "flight/iss-migration-v1",
-    points: [
-      "Automated MSSQL-to-MySQL migration with Python, cutting manual effort by 90%",
-      "Modernised a legacy VB6 application into a Python desktop application",
-      "Converted roughly 10,000 lines of T-SQL across 15 scripts into MySQL stored procedures",
-    ],
-    tags: ["Python", "MySQL", "T-SQL", "MSSQL", "VB6 Modernization", "Stored Procedures"],
   },
   {
     id: "bosch-intern",
@@ -78,90 +77,45 @@ const treeNodes = [
     place: "Ramanagara, India",
     period: "2023",
     isCurrent: false,
-    branch: "aerospace",
-    branchLabel: "origin/bosch-automation",
+    summary: "Industrial automation internship on manufacturing production systems and sensor data workflows.",
+    tags: ["Industrial automation", "Sensors"],
     points: [
       "Industrial automation internship focusing on manufacturing production systems and sensor data workflows",
     ],
-    tags: ["Industrial Automation", "Manufacturing Systems"],
   },
 ];
 
 export const Qualification = () => {
   return (
     <section className="section" id="experience">
-      <header className="section__head">
-        <h2 className="section__title">Experience</h2>
-      </header>
+      <div className="container">
+        <SectionHead title="Experience" />
 
-      <div className="container qual-tree">
-        {/* The Tree Graph Timeline */}
-        <ol className="tree-timeline">
-          {treeNodes.map((node) => {
-            const nodeClass = `tree-node tree-node--${node.branch}`;
+        <ol className="xp">
+          {treeNodes.map((node) => (
+            <Reveal as="li" className="xp__item" key={node.id}>
+              <div className="xp__when">
+                <p className="mono">{node.period}</p>
+                <p className="xp__place">{node.place}</p>
+              </div>
 
-            return (
-              <li className={nodeClass} key={node.id}>
-                {/* Left Column: Date & Location */}
-                <div className="tree-node__meta">
-                  {node.isCurrent && (
-                    <span className="tree-node__live-badge">
-                      <span className="tree-node__live-dot" aria-hidden="true"></span> Active
-                    </span>
-                  )}
-                  <span className="tree-node__period">{node.period}</span>
-                  <span className="tree-node__place">
-                    <i className="uil uil-map-marker" aria-hidden="true"></i> {node.place}
-                  </span>
-                </div>
-
-                {/* Center Column: Visual Branch Rail & Node Dot */}
-                <div className="tree-node__rail" aria-hidden="true">
-                  <div className="tree-node__dot">
-                    {node.isCurrent && <span className="tree-node__pulse"></span>}
-                  </div>
-                </div>
-
-                {/* Right Column: Node Information Card */}
-                <article className={`tree-node__card${node.thumbnail ? " tree-node__card--media" : ""}`}>
-                  {node.thumbnail && node.detailHref && (
-                    <Link to={node.detailHref} className="tree-node__media">
-                      <img
-                        src={node.thumbnail}
-                        alt={`${node.org} robot cell`}
-                        className="tree-node__thumb"
-                        loading="lazy"
-                      />
-                      <span className="tree-node__media-label">
-                        View the robot cell <i className="bx bx-right-arrow-alt" aria-hidden="true"></i>
-                      </span>
-                    </Link>
-                  )}
-
-                  <div className="tree-node__content">
-                    <h3 className="tree-node__org-title">{node.org}</h3>
-                    <p className="tree-node__role-name">{node.role}</p>
-
-                    {node.points.length > 0 && (
-                      <ul className="tree-node__points">
-                        {node.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {node.tags && node.tags.length > 0 && (
-                      <div className="tree-node__tags" aria-label="Technologies used">
-                        {node.tags.map((tag) => (
-                          <span className="tree-tag" key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </li>
-            );
-          })}
+              <div className="xp__body">
+                <h3 className="xp__org">{node.org}</h3>
+                <p className="xp__role">{node.role}</p>
+                <p className="xp__summary">{node.summary}</p>
+                <ul className="tag-list xp__tags" aria-label="Technologies">
+                  {node.tags.map((tag) => (
+                    <li className="tag" key={tag}>{tag}</li>
+                  ))}
+                </ul>
+                {node.detailHref && (
+                  <Link to={node.detailHref} className="xp__link">
+                    See the robot cell <ArrowRight size={16} weight="bold" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            </Reveal>
+          ))}
         </ol>
       </div>
     </section>

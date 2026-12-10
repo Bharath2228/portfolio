@@ -10,7 +10,7 @@ export const experienceDetails = {
         place: "Offenburg, Germany",
         period: "Mar 2026 - Present",
         image: WlriCellImage,
-        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot mounted between two red H-shaped towers, with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, a cleaning basket and a dishwasher labelled on the rig.",
+        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, a cleaning basket and a dishwasher labelled on the rig.",
         summary: "A self-serve robotic drink station built around a 7-DoF Kassow cobot, used as the hardware testbed for the ROS 2 pick-and-place stack described on the timeline.",
         description: "This is the physical cell the ROS 2 and MoveIt 2 work runs on: a Kassow KR1410 cobot bolted to the bench between two red H-shaped towers (the institute's WLRI mark doubling as the frame). The arm handles the full drink-serving cycle end to end — picking a cup from one of the empty cup slots, holding it under the bottoms-up draft beer system for a sealed fill, and placing it at a drinking cup slot for pickup.",
         annotations: [
@@ -42,6 +42,7 @@ export const experienceDetails = {
         deepDive: [
             {
                 heading: "How I program the arm to move",
+                layout: "steps",
                 bullets: [
                     "Every task the robot does — serving a drink, washing a cup — is really just a list of stops I define in advance, called waypoints. The software walks the arm through that list one stop at a time and only moves on once each stop is confirmed reached",
                     "I can define a stop in two ways: as the angle of each of the arm's 7 joints, or as a point in 3D space (an X, Y, Z position plus an orientation) that the software works out the joint angles for itself",
@@ -59,7 +60,15 @@ export const experienceDetails = {
                 ],
             },
             {
+                heading: "Teaching the arm what to pick up",
+                bullets: [
+                    "I trained a PyTorch ResNet18 model to predict where to grasp an object directly from the camera image, using the cell's camera calibration to convert that predicted pixel location into real-world millimetres the arm can move to",
+                    "The first version of the model was off by about 120mm on average — too inaccurate to trust for picking. Cleaning up corrupted training labels and adding an active-learning loop that keeps improving the model from new production data brought that error down to about 10mm RMS",
+                ],
+            },
+            {
                 heading: "The decision-making layer that runs it all",
+                layout: "steps",
                 bullets: [
                     "On top of the arm movements sits a supervisor program that runs continuously and decides what the robot should do next, based on a set of cameras watching the drink and wash stations and a sensor that checks whether the cleaning basket is in place",
                     "Serving a drink always comes before washing a cup, but the robot still finishes a wash step it's already partway through rather than abandoning it mid-motion",
@@ -71,6 +80,6 @@ export const experienceDetails = {
                 ],
             },
         ],
-        tags: ["ROS 2", "ros2_control", "MoveIt 2", "C++", "Kinematics", "7-DoF Cobot", "GigE Vision", "Pick & Place"],
+        tags: ["ROS 2", "ros2_control", "MoveIt 2", "C++", "Kinematics", "7-DoF Cobot", "GigE Vision", "Pick & Place", "PyTorch", "Real-Time Linux"],
     },
 }

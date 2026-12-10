@@ -4,23 +4,24 @@ import './scrollup.css'
 const ScrollUp = () => {
     const [show, setShow] = useState(false)
 
-    // Show the button once the hero has scrolled out of view.
-    // IntersectionObserver instead of a window scroll listener: no per-frame work.
+    // Appears once the visitor is past the first screen, on every page.
     useEffect(() => {
-        const hero = document.getElementById('home')
-        if (!hero) return
-
-        const observer = new IntersectionObserver(([entry]) => {
-            setShow(!entry.isIntersecting)
-        })
-        observer.observe(hero)
-        return () => observer.disconnect()
+        const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.9)
+        onScroll()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
     return (
-        <a href="#home" aria-label="Back to top" className={`scrollup ${show ? 'show-scroll' : ''}`}>
-            <i className="uil uil-arrow-up scrollup__icon" aria-hidden="true"></i>
-        </a>
+        <button
+            type="button"
+            aria-label="Back to top"
+            className={`scrollup${show ? ' scrollup--show' : ''}`}
+            tabIndex={show ? 0 : -1}
+            onClick={() => window.scrollTo({ top: 0 })}
+        >
+            <i className="uil uil-arrow-up" aria-hidden="true"></i>
+        </button>
     )
 }
 

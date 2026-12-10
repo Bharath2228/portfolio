@@ -1,52 +1,62 @@
 import React from 'react';
 import "./skill-groups.css";
+import SectionHead from "../shared/SectionHead";
+import Reveal from "../shared/Reveal";
 
 // Grouped as in the CV's Technical Skills section
 const groups = [
     {
-        title: "Robotics and motion planning",
-        items: ["ROS 2", "ros2_control", "MoveIt 2", "OMPL", "Pilz Industrial Motion Planner", "URDF/Xacro", "RViz2", "Gazebo / Ignition", "Linux real-time kernel"],
+        title: "Robotics",
+        items: ["ROS 2", "ros2_control", "MoveIt 2", "OMPL", "Pilz Industrial Motion Planner", "MoveIt Task Constructor", "Behavior Trees", "URDF/Xacro", "SDF", "RViz2", "Gazebo / Ignition"],
     },
     {
-        title: "Perception and computer vision",
-        items: ["OpenCV", "Image processing", "Colour-space analysis", "Contour detection"],
+        title: "Real-time systems",
+        items: ["Real-Time Linux", "PREEMPT_RT", "SCHED_FIFO", "mlockall", "CPU DMA latency pinning", "Lock-free buffers"],
     },
     {
-        title: "Embedded systems and hardware",
+        title: "Perception and ML",
+        items: ["OpenCV", "PyTorch (ResNet18)", "Image processing", "Colour-space analysis", "Contour detection", "Object localization"],
+    },
+    {
+        title: "Embedded",
         items: ["Arduino", "UART / serial", "Digital I/O", "Relay control", "IMU sensors", "Temperature sensors", "Distance sensors"],
     },
     {
-        title: "Programming languages",
+        title: "UAV and security",
+        items: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL"],
+    },
+    {
+        title: "Languages",
         items: ["C++", "Python", "SQL / T-SQL"],
     },
     {
-        title: "Software engineering and systems",
-        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "Flask", "REST APIs", "HDF5", "Git"],
+        title: "Software",
+        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "HDF5", "Git"],
     },
     {
-        title: "Databases and cloud",
-        items: ["MySQL", "MSSQL", "VMware Tanzu", "Microsoft Azure"],
+        title: "Data and infra",
+        items: ["MySQL", "MSSQL", "Docker", "VMware Tanzu", "Microsoft Azure", "HPC"],
     },
 ];
 
 export const Skills = () => {
     return (
         <section className="section" id="skills">
-            <header className="section__head">
-                <h2 className="section__title">Skills</h2>
-            </header>
+            <div className="container">
+                <SectionHead title="Skills" />
 
-            <div className="container skill-groups">
-                {groups.map((group) => (
-                    <div className="skill-group" key={group.title}>
-                        <h3 className="skill-group__title">{group.title}</h3>
-                        <ul className="tags">
-                            {group.items.map((item) => (
-                                <li key={item} className="tag">{item}</li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
+                <div className="skills">
+                    {groups.map((group, index) => (
+                        <Reveal className="skills__group" key={group.title} delay={(index % 4) * 50}>
+                            <h3 className="skills__title">{group.title}</h3>
+                            <ul className="skills__list">
+                                {group.items.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </Reveal>
+                    ))}
+                </div>
             </div>
         </section>
     );

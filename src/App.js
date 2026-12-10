@@ -1,19 +1,19 @@
 import React, { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import "./fonts.css";
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource-variable/geist-mono/wght.css";
 import "./App.css";
 import "./layout.css";
 import Header from './components/header/Header';
 import Home from './components/home/Home';
+import About from './components/about/About';
 import Work from './components/work/Work';
 import ProjectDetail from './components/work/ProjectDetail';
 import Qualification from './components/qualification/Qualification';
 import ExperienceDetail from './components/qualification/ExperienceDetail';
-import Education from './components/education/Education';
 import Skills from './components/skills/Skills';
 import Contact from './components/contact/Contact';
 import Footer from './components/footer/Footer';
-import ScrollUp from './components/scrollup/ScrollUp';
 
 // react-router doesn't scroll to a hash or reset scroll on client-side
 // navigation the way a full page load does, so we do it ourselves.
@@ -46,8 +46,8 @@ const ScrollManager = () => {
 const HomePage = () => (
   <>
     <Home />
+    <About />
     <Qualification />
-    <Education />
     <Work />
     <Skills />
     <Contact />
@@ -69,7 +69,6 @@ function App() {
         </Routes>
       </main>
 
-      <ScrollUp />
       <Footer />
     </>
   );

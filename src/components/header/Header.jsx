@@ -1,45 +1,45 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Moon, Sun, List, X } from '@phosphor-icons/react';
 import "./header.css";
+import useTheme from "../shared/useTheme";
 
 const links = [
-  { href: "/#experience", label: "Experience" },
-  { href: "/#education", label: "Education" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/#skills", label: "Skills" },
-  { href: "/#contact", label: "Contact" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
-const readStoredTheme = () => {
-  try {
-    return localStorage.getItem("theme");
-  } catch {
-    return null;
-  }
-};
-
 const Header = () => {
+  const { pathname } = useLocation();
+  const { isDark, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState(readStoredTheme);
+  const [active, setActive] = useState(null);
 
+  // Highlight the link of the section crossing the middle of the viewport.
   useEffect(() => {
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-    } else {
-      delete document.documentElement.dataset.theme;
-    }
-  }, [theme]);
+    setActive(null);
+    if (pathname !== "/" || typeof IntersectionObserver === "undefined") return undefined;
 
-  const switchTheme = () => {
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = theme ? theme === "dark" : systemDark;
-    const next = isDark ? "light" : "dark";
-    setTheme(next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage unavailable: the choice applies for this visit only */
-    }
-  };
+    const sections = ["top", ...links.map((link) => link.id)]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id === "top" ? null : entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [pathname]);
 
   return (
     <header className="header">
@@ -48,8 +48,13 @@ const Header = () => {
 
         <ul className={`nav__list ${menuOpen ? "nav__list--open" : ""}`}>
           {links.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="nav__link" onClick={() => setMenuOpen(false)}>
+            <li key={link.id}>
+              <a
+                href={`/#${link.id}`}
+                className={`nav__link${active === link.id ? " nav__link--active" : ""}`}
+                aria-current={active === link.id ? "true" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
                 {link.label}
               </a>
             </li>
@@ -57,8 +62,8 @@ const Header = () => {
         </ul>
 
         <div className="nav__controls">
-          <button type="button" className="nav__icon-btn" onClick={switchTheme} aria-label="Switch light and dark mode">
-            <i className={theme === "dark" ? "uil uil-sun" : "uil uil-moon"} aria-hidden="true"></i>
+          <button type="button" className="nav__icon-btn" onClick={toggleTheme} aria-label="Switch light and dark mode">
+            {isDark ? <Sun size={18} weight="bold" /> : <Moon size={18} weight="bold" />}
           </button>
           <button
             type="button"
@@ -67,7 +72,7 @@ const Header = () => {
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            <i className={menuOpen ? "uil uil-times" : "uil uil-bars"} aria-hidden="true"></i>
+            {menuOpen ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
           </button>
         </div>
       </nav>
