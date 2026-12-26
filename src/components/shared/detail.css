@@ -169,10 +169,73 @@
     max-width: 78ch;
 }
 
-/*---------- Numbered notes, two per row ----------*/
-.detail__steps {
+/*---------- Labelled photo beside the explanation of each part ----------*/
+.detail__cell {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    align-items: start;
+}
+
+.detail__cell .detail__media {
+    position: sticky;
+    top: 6rem;
+}
+
+.detail__lens {
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background-color: #000;
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    box-shadow: 0 0 0 2px #fff, 0 10px 30px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+}
+
+.detail__parts {
+    display: grid;
+    gap: 1.1rem;
+}
+
+/*---------- Numbered walkthroughs, side by side ----------*/
+.detail__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+}
+
+.detail__columns .detail__label {
+    text-align: center;
+}
+
+.detail__figure {
+    margin: 0 0 1.75rem;
+}
+
+.detail__figure video {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--container-color);
+}
+
+.detail__figure figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-color);
+}
+
+.detail__steps {
+    display: grid;
     gap: 1rem;
 }
 
@@ -348,10 +411,20 @@
     .detail__media--side {
         max-width: 440px;
     }
+
+    .detail__cell {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.75rem;
+    }
+
+    .detail__cell .detail__media {
+        position: relative;
+        top: auto;
+    }
 }
 
 @media screen and (max-width: 640px) {
-    .detail__steps {
+    .detail__columns {
         grid-template-columns: minmax(0, 1fr);
     }
 

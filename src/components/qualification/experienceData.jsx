@@ -1,4 +1,8 @@
 import WlriCellImage from '../../assets/wlri-cobot-cell.jpg'
+import WlriTapFill from '../../assets/wlri-tap-fill.mp4'
+import WlriTapFillPoster from '../../assets/wlri-tap-fill-poster.webp'
+import WlriCupFlip from '../../assets/wlri-cup-flip.mp4'
+import WlriCupFlipPoster from '../../assets/wlri-cup-flip-poster.webp'
 
 // Supplementary detail pages for timeline nodes that have more to show than
 // fits in a card (annotated rig photos, setup breakdowns, etc).
@@ -10,76 +14,110 @@ export const experienceDetails = {
         place: "Offenburg, Germany",
         period: "Mar 2026 - Present",
         image: WlriCellImage,
-        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, a cleaning basket and a dishwasher labelled on the rig.",
-        summary: "A self-serve robotic drink station built around a 7-DoF Kassow cobot, used as the hardware testbed for the ROS 2 pick-and-place stack described on the timeline.",
-        description: "This is the physical cell the ROS 2 and MoveIt 2 work runs on: a Kassow KR1410 cobot bolted to the bench between two red H-shaped towers (the institute's WLRI mark doubling as the frame). The arm handles the full drink-serving cycle end to end — picking a cup from one of the empty cup slots, holding it under the bottoms-up draft beer system for a sealed fill, and placing it at a drinking cup slot for pickup.",
+        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, empty cup slots, a cleaning basket and a dishwasher labelled on the rig.",
+        summary: "O' BARRO is a 7-DoF Kassow cobot (KR1410) working as a bartender's waiter. It serves beer and other drinks, then clears the empty glasses into a basket for the dishwasher.",
+        description: "A ceiling camera spots the cups on the bench. The arm fills the empty ones at the beer tap and brings them back, and when nobody is waiting for a drink it loads the used ones into the basket. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
         annotations: [
             {
-                label: "GigE Vision camera",
-                detail: "Ceiling-mounted machine-vision camera over the workspace, feeding the perception side of the pick-and-place pipeline (cup presence/position detection).",
+                label: "Robot arm",
+                detail: "The black arm in the middle of the bench, a Kassow KR1410 with seven joints. It does all the carrying, from the first empty cup to the full basket.",
             },
             {
                 label: "Gripper",
-                detail: "End effector on the Kassow arm's wrist, synced with an analog distance sensor for object detection during pick and place.",
+                detail: "The hand at the end of the arm. It holds one cup at a time, and a sensor tells the software whether a cup is really there.",
             },
             {
-                label: "Magnet removal setup",
-                detail: "A fixture the arm uses mid-cycle to clear a magnetic cap/seal as part of the fill sequence.",
+                label: "GigE Vision camera",
+                detail: "Looks down from the ceiling and tells the robot which slots have a cup in them and whether the basket is in place.",
+            },
+            {
+                label: "Drinking cup slots",
+                detail: "Where a drink starts and ends. Put an empty cup in one of the two slots and the robot brings it back full to the same place.",
             },
             {
                 label: "Bottoms-up draft beer system",
-                detail: "Fills cups from a valve in the base of the cup rather than the top, so the pour is sealed and foam-free — the arm positions each cup over this valve.",
+                detail: "Two taps set into the bench that fill a cup from below. The cup has a hole in its base, closed by a small magnet. Pressing the cup onto the tap opens it, and lifting the cup off closes it again.",
             },
             {
-                label: "Drinking cup slots / Empty cup slots",
-                detail: "Staging points on the bench: empty cups waiting to be picked up by the arm, and filled cups placed back out for the customer.",
+                label: "Empty cup slots",
+                detail: "Where finished cups go. There are four slots, and the robot collects the cups from here for washing.",
             },
             {
-                label: "Cleaning basket & dishwasher",
-                detail: "Return path for used cups — the arm (or an operator) racks cups into the blue cleaning basket, which feeds the dishwasher unit built into the right-hand tower.",
+                label: "Magnet removal setup",
+                detail: "The red bracket on the left tower. The robot brings each used cup here to take the magnet out of its base before washing.",
+            },
+            {
+                label: "Cleaning basket",
+                detail: "The blue rack that holds the used cups. The robot fills ten places, one after the other.",
+            },
+            {
+                label: "Dishwasher",
+                detail: "Stands behind the right tower. The full basket goes in here.",
             },
         ],
         deepDive: [
             {
-                heading: "How I program the arm to move",
+                heading: "Serving a drink",
                 layout: "steps",
+                media: {
+                    src: WlriTapFill,
+                    poster: WlriTapFillPoster,
+                    alt: "Video of the robot arm lowering a plastic cup onto tap 2 of the bottoms-up dispenser and lifting it off again.",
+                    caption: "Lowering a cup onto the tap",
+                },
                 bullets: [
-                    "Every task the robot does — serving a drink, washing a cup — is really just a list of stops I define in advance, called waypoints. The software walks the arm through that list one stop at a time and only moves on once each stop is confirmed reached",
-                    "I can define a stop in two ways: as the angle of each of the arm's 7 joints, or as a point in 3D space (an X, Y, Z position plus an orientation) that the software works out the joint angles for itself",
-                    "Each stop also has its own speed setting, so the arm can slow right down for a delicate motion — like gently pressing a cup into place — and speed back up for a plain point-to-point move across the workspace, the same way a person would slow down for a careful task and move quickly for an easy one",
-                    "The gripper only needs two signals, open and close, like flipping a switch",
-                    "After every pickup, the software checks a sensor to make sure a cup is actually in the gripper before carrying on. If nothing was picked up, it stops that task and sends the arm back to a safe starting position instead of continuing blind and risking a collision or a dropped cup",
+                    "The camera reports a cup in one of the two drinking slots. If both are occupied, the one that has been waiting longer goes first",
+                    "The arm picks the cup up and lifts it. A sensor in the gripper has five seconds to confirm the cup is there, otherwise the arm gives up and returns to its start position",
+                    "At the press station it pushes the cup into place",
+                    "It lowers the cup onto the tap for that slot, waits for the fill and lifts it off again",
+                    "The full cup goes back to the slot it came from. That slot is then ignored until the cup is taken away or 15 seconds pass, so the robot doesn't serve the same cup twice",
                 ],
             },
             {
-                heading: "63 positions taught by hand",
-                bullets: [
-                    "I taught the robot 63 individual positions in total, each one saved so the software can reuse it",
-                    "22 of those are for serving drinks: where to pick up a cup, the two beer taps, and the station that presses the cup into place",
-                    "41 are for washing: four different pickup spots, the motions to rotate the cup and remove its cap with a magnet, and ten numbered slots in the cleaning basket, each with an approach position and a final drop-off position",
-                ],
-            },
-            {
-                heading: "Teaching the arm what to pick up",
-                bullets: [
-                    "I trained a PyTorch ResNet18 model to predict where to grasp an object directly from the camera image, using the cell's camera calibration to convert that predicted pixel location into real-world millimetres the arm can move to",
-                    "The first version of the model was off by about 120mm on average — too inaccurate to trust for picking. Cleaning up corrupted training labels and adding an active-learning loop that keeps improving the model from new production data brought that error down to about 10mm RMS",
-                ],
-            },
-            {
-                heading: "The decision-making layer that runs it all",
+                heading: "Clearing the used cups",
                 layout: "steps",
+                media: {
+                    src: WlriCupFlip,
+                    poster: WlriCupFlipPoster,
+                    alt: "Video of the robot arm rotating its wrist to turn a plastic cup upside down.",
+                    caption: "One wrist rotation spills out any leftover drink",
+                },
                 bullets: [
-                    "On top of the arm movements sits a supervisor program that runs continuously and decides what the robot should do next, based on a set of cameras watching the drink and wash stations and a sensor that checks whether the cleaning basket is in place",
-                    "Serving a drink always comes before washing a cup, but the robot still finishes a wash step it's already partway through rather than abandoning it mid-motion",
-                    "If several drinks are waiting at once, it serves whichever one has been waiting the longest, so no cup gets stuck waiting indefinitely",
-                    "If a pickup fails at a station, the robot skips that station for the next 10 seconds instead of getting stuck retrying the same failed pickup over and over",
-                    "After serving a cup, that station is ignored for 15 seconds so the robot doesn't try to serve the same cup again before the camera notices it's been taken away",
-                    "Used cups fill the ten basket slots in order, one at a time; once all ten are full, washing pauses until someone empties the basket",
-                    "If the basket is removed and stays empty for 15 seconds, the robot assumes it's been swapped for a new one and starts filling it from slot one again",
+                    "With no drink to serve and a basket in place, the arm takes a used cup from one of the four empty cup slots and runs the same gripper check",
+                    "It turns the cup over and takes it to the magnet remover",
+                    "The cup is loosened at a second fixture, then carried across to the basket",
+                    "Cups go into basket slots one to ten in order. After the tenth, washing stops until the basket is changed",
+                    "Once the basket has been gone for 15 seconds, the count starts again from slot one",
+                ],
+            },
+            {
+                heading: "Deciding what to do next",
+                bullets: [
+                    "A supervisor node reads the camera topics between tasks and picks the next job. Drinks always beat washing, but a wash that has already started is finished first",
+                    "If a pickup fails, that slot is skipped for up to 10 seconds while the robot tries the others",
+                    "No basket means no washing. Drinks carry on as normal",
+                ],
+            },
+            {
+                heading: "Moving the arm",
+                bullets: [
+                    "I taught 64 named positions: 22 for drinks and 42 for washing, 20 of those just for getting in and out of the ten basket slots",
+                    "Some are stored as seven joint angles, others as a position and orientation of the gripper. OMPL plans the joint moves and Pilz LIN handles the straight lines, such as lowering a cup onto a tap",
+                    "Each move has its own speed and acceleration setting",
+                    "I wrote a MoveIt 2 plugin that samples each planned trajectory every 4 ms and checks how fast every link travels. If anything would exceed 0.25 m/s or 0.5 rad/s, the whole trajectory is slowed down before it runs",
+                    "Below MoveIt 2, a ros2_control hardware interface in C++ talks to the robot through Kassow's KORD API at 250 Hz, on a SCHED_FIFO thread with its memory locked",
+                ],
+            },
+            {
+                heading: "Seeing the cups",
+                bullets: [
+                    "The camera node crops the image to one square per slot and turns each crop into a DINOv3 embedding",
+                    "It compares that embedding with labelled example photos of the same slot using k-nearest neighbours, to tell an empty cup from a full one or no cup at all",
+                    "Unclear images, such as a hand in the way, come back as unknown. A slot only changes state after two matching frames in a row",
+                    "The node reconnects on its own if the camera drops out, and reports no cups at all until it is back",
                 ],
             },
         ],
-        tags: ["ROS 2", "ros2_control", "MoveIt 2", "C++", "Kinematics", "7-DoF Cobot", "GigE Vision", "Pick & Place", "PyTorch", "Real-Time Linux"],
+        tags: ["ROS 2", "ros2_control", "MoveIt 2", "OMPL", "Pilz", "C++", "Python", "KORD API", "DINOv3", "PyTorch", "GigE Vision", "Real-Time Linux"],
     },
 }
