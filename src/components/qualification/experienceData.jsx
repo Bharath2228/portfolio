@@ -15,8 +15,8 @@ export const experienceDetails = {
         period: "Mar 2026 - Present",
         image: WlriCellImage,
         imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, empty cup slots, a cleaning basket and a dishwasher labelled on the rig.",
-        summary: "O' BARRO is a 7-DoF Kassow cobot (KR1410) working as a bartender's waiter. It serves beer and other drinks, then clears the empty glasses into a basket for the dishwasher.",
-        description: "A ceiling camera spots the cups on the bench. The arm fills the empty ones at the beer tap and brings them back, and when nobody is waiting for a drink it loads the used ones into the basket. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
+        summary: "O' BARRO is a 7-DoF Kassow cobot (KR1410) working as a bartender's waiter. It serves beer and other drinks, then clears the empty glasses into a basket for the dishwasher. A ceiling camera spots the cups on the bench. The arm fills the empty ones at the beer tap and brings them back, and when nobody is waiting for a drink it loads the used ones into the basket.",
+        description: "I built the robot's control software end to end, from the C++ interface that drives the arm to the automated program that decides when to pour and when to clean. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
         annotations: [
             {
                 label: "Robot arm",
@@ -105,7 +105,7 @@ export const experienceDetails = {
                     "Some are stored as seven joint angles, others as a position and orientation of the gripper. OMPL plans the joint moves and Pilz LIN handles the straight lines, such as lowering a cup onto a tap",
                     "Each move has its own speed and acceleration setting",
                     "I wrote a MoveIt 2 plugin that samples each planned trajectory every 4 ms and checks how fast every link travels. If anything would exceed 0.25 m/s or 0.5 rad/s, the whole trajectory is slowed down before it runs",
-                    "Below MoveIt 2, a ros2_control hardware interface in C++ talks to the robot through Kassow's KORD API at 250 Hz, on a SCHED_FIFO thread with its memory locked",
+                    "MoveIt 2 plans the path, and a ros2_control hardware interface I wrote in C++ sends it to the robot 250 times a second through Kassow's KORD API. It runs on a real-time Linux thread, so commands go out on time",
                 ],
             },
             {

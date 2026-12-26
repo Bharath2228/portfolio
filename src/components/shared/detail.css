@@ -31,7 +31,6 @@
 
 /*---------- Title block ----------*/
 .detail__head {
-    max-width: 760px;
     margin-bottom: 2.5rem;
     animation: detailRise 0.8s var(--ease-out) both;
 }
@@ -68,7 +67,6 @@
     font-size: 1.1rem;
     line-height: 1.65;
     color: var(--text-color);
-    max-width: 64ch;
 }
 
 .detail__lead + .detail__lead {
@@ -163,10 +161,6 @@
     line-height: 1.35;
     color: var(--title-color);
     margin-bottom: 1.25rem;
-}
-
-.detail__row .points {
-    max-width: 78ch;
 }
 
 /*---------- Labelled photo beside the explanation of each part ----------*/
