@@ -13,29 +13,25 @@ import StorageScoutExportImage from '../../assets/storage-scout-export.png'
 export const featuredProjects = [
     {
         id: 'arm',
-        title: "3-DoF robotic arm: simulation, planning and voice control",
+        title: "VoxArm: vision-grounded, voice-controlled robotic arm",
         organisation: "Project, May - Sep 2026",
         image: ArmImage,
         thumbnail: ArmThumbnail,
-        summary: "A full ROS 2 stack for a 3-DoF arm, validated in Gazebo and Ignition, with collision-aware planning and voice commands.",
-        description: "A ROS 2 workspace for a 3-DoF robotic arm, covering the URDF/xacro robot description, Gazebo and Ignition simulation, ros2_control-based hardware interfacing, MoveIt 2 motion planning, and a remote voice interface built on Alexa.",
+        summary: "A 3-DoF pick-and-place arm in ROS 2 that finds objects by colour through a camera and plans Cartesian picks for voice- or text-commanded requests.",
+        description: "VoxArm is a vision-grounded pick-and-place system for a 3-DoF robotic arm in ROS 2, combining real-time object detection with MoveIt Cartesian motion planning so the arm can act on voice- or text-commanded picks. The full stack — simulation, planning, perception and voice — runs containerized in Docker with GPU-accelerated rendering.",
         features: [
-            "arduinobot_bringup — top-level launch files that bring up the simulated robot",
-            "arduinobot_description — URDF/xacro description, meshes and the ros2_control hardware interface",
-            "arduinobot_controller — launch files and configuration for the ros2_control controllers (joint state broadcaster, arm, gripper)",
-            "arduinobot_moveit — MoveIt 2 configuration for motion planning",
-            "arduinobot_msgs — custom action and message definitions",
-            "arduinobot_remote — Flask-based Alexa skill backend that drives the robot over a ROS 2 action client",
-            "arduinobot_cpp_examples — example C++ nodes",
+            "OpenCV pipeline for multi-color segmentation and centroid extraction, with calibrated pixel-to-world transforms for real-time localization of 16+ objects across 4 colors",
+            "Collision-aware multi-object motion planning under the arm's 3-DoF kinematic constraint, using MoveIt collision objects and a workspace redesign; fixed a kinematic-frame bug that was causing Cartesian goal errors",
+            "Simulation environment modelled in Gazebo/URDF/SDF, with the full stack (simulation, planning, perception, voice) containerized in Docker with GPU-accelerated rendering",
+            "In progress: extending the system with MoveIt Task Constructor, Behavior Trees, and closed-loop grasp verification with autonomous retry via continuous camera feedback",
         ],
         specs: [
-            { label: "Model", value: "URDF/Xacro with a ros2_control hardware interface and closed-loop joint control" },
-            { label: "Planning", value: "MoveIt 2, collision-aware, with a task system for pick, place, sleep and wake" },
-            { label: "Control", value: "Trajectory controllers for the arm and gripper with defined joint limits" },
-            { label: "Voice", value: "Alexa skill triggers real-time arm movement from spoken commands" },
-            { label: "Validated in", value: "Gazebo and Ignition" },
+            { label: "Model", value: "URDF/Xacro 3-DoF arm, simulated in Gazebo/SDF" },
+            { label: "Perception", value: "OpenCV multi-color segmentation and centroid extraction, calibrated pixel-to-world transform, 16+ objects across 4 colors" },
+            { label: "Planning", value: "MoveIt Cartesian motion planning, collision-aware for multi-object scenes" },
+            { label: "Deployment", value: "Full stack containerized in Docker with GPU-accelerated rendering" },
         ],
-        techStack: ["ROS 2 (Humble+)", "MoveIt 2", "Gazebo / Ignition", "ros2_control", "URDF/Xacro", "C++", "Python", "Flask", "Alexa Skills Kit"],
+        techStack: ["ROS 2", "MoveIt (Cartesian planning)", "OpenCV", "Gazebo / SDF", "URDF/Xacro", "Docker", "C++", "Python"],
         github: "https://github.com/Bharath2228/3-dof-bot",
         media: {
             image: ArmImage,
@@ -47,6 +43,9 @@ export const featuredProjects = [
         title: "Storage Scout: research data audit tool",
         organisation: "Institute for Advanced Biomechanics and Motion Studies, 2026",
         image: StorageScoutImage,
+        // A dense app screenshot: unreadable in the narrow side slot, so it
+        // goes under the title at a wider, capped size instead.
+        mediaLayout: 'wide',
         thumbnail: StorageScoutThumbnail,
         summary: "A desktop tool to audit and clean up research data across local, NAS and network drives.",
         description: "Storage Scout is a Windows desktop application for scanning, reviewing, exporting and safely cleaning up local folders, mapped drives and NAS shares. It builds a local SQLite index so large directory trees can be searched, filtered and exported without repeatedly walking the storage device.",
@@ -82,6 +81,26 @@ export const featuredProjects = [
         ],
         techStack: ["Python", "PyQt6", "SQLite", "pytest"],
         github: "https://github.com/Bharath2228/storage-scout",
+    },
+    {
+        id: 'uav-link',
+        title: "Encrypted control and telemetry link for UAVs",
+        organisation: "Hochschule Offenburg · IUAS · ivESK",
+        icon: "bx bx-shield-quarter",
+        summary: "A hardened DTLS 1.3 encryption layer built directly into PX4 flight-controller firmware, securing a drone's control and telemetry link without touching flight-critical code.",
+        description: "Integrated DTLS 1.3 with pre-shared-key authentication into the PX4 firmware running on a Cube Orange+ flight controller (ARM Cortex-M7), encrypting the control and telemetry link between a ground station and the aircraft without disrupting flight-critical code paths. A transparent ground-station relay lets standard tools fly over the encrypted link with no changes on the tooling side.",
+        features: [
+            "DTLS 1.3 with pre-shared-key authentication integrated directly into PX4 firmware on a Cube Orange+ (ARM Cortex-M7) flight controller",
+            "Encrypts the control and telemetry link without disrupting flight-critical code paths",
+            "Transparent ground-station relay lets QGroundControl and MAVProxy fly over the encrypted link with zero changes to the tooling",
+            "In progress: extending to certificate-based authentication for multi-vehicle deployments",
+        ],
+        specs: [
+            { label: "Flight controller", value: "Cube Orange+ (ARM Cortex-M7) running PX4" },
+            { label: "Encryption", value: "DTLS 1.3 with pre-shared-key authentication, via WolfSSL" },
+            { label: "Ground tooling", value: "QGroundControl and MAVProxy, unmodified, over the encrypted relay" },
+        ],
+        techStack: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL", "Embedded C", "ARM Cortex-M7"],
     },
 ];
 

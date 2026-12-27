@@ -1,43 +1,47 @@
 import React from 'react';
-import "./about.css";
+import './about.css';
+import Reveal from '../shared/Reveal';
+import Portrait from '../../assets/Profile-Pic-Cropped.webp';
 
 const facts = [
-  { value: "3+ years", label: "Software engineering, including industrial robotics" },
-  { value: "C++ / Python", label: "Hardware interfaces, planning tools and desktop apps" },
-  { value: "English C1 · German A2", label: "Working languages" },
+  { label: 'Based in', value: 'Offenburg, Germany' },
+  { label: 'Studying', value: 'M.Sc. Communication and Media Engineering, Hochschule Offenburg (2025 - present)' },
+  { label: 'Degree', value: 'B.E. Electronics and Instrumentation, M S Ramaiah Institute of Technology (2019 - 2023)' },
 ];
 
-export const About = () => {
-  return (
-    <section className="section about" id="about">
-      <div className="container about__grid">
-        <header className="section__head">
-          <h2 className="section__title">About</h2>
-        </header>
+// Portrait beside a short story and the key facts (education included).
+const About = () => (
+  <section className="section" id="about">
+    <div className="container about">
+      <Reveal className="about__photo">
+        <img src={Portrait} alt="Bharath Prakash" loading="lazy" />
+      </Reveal>
 
-        <div className="about__body">
-          <p className="about__lead">
-            Robotics software engineer with hands-on experience building real-time ROS 2 control stacks,
-            hardware interfaces and motion-planning pipelines for industrial cobots and robots. Alongside robotics, I work on
-            full-stack systems: desktop applications, concurrent data pipelines and embedded computer-vision prototypes.
+      <Reveal className="about__body">
+        <h2 className="section__title">From space station software to robot arms.</h2>
+        <div className="about__text">
+          <p>
+            I spent two years as a software engineer at Boeing on the International Space Station
+            program, automating large database migrations and modernising legacy tools.
           </p>
-          <p className="about__text">
-            I am pursuing an M.Sc. in Communication and Media Engineering at Hochschule Offenburg and work as a
-            student research assistant at the Work-Life Robotics Institute.
+          <p>
+            Today I work at the Work-Life Robotics Institute, where I build the real-time ROS 2 stack
+            for a 7-DoF Kassow cobot: a C++ ros2_control hardware interface, MoveIt 2 planning with a
+            custom safety check, and a vision-guided pick-and-place application.
           </p>
-
-          <dl className="facts">
-            {facts.map((fact) => (
-              <div className="facts__item" key={fact.label}>
-                <dt className="facts__value">{fact.value}</dt>
-                <dd className="facts__label">{fact.label}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
-      </div>
-    </section>
-  );
-};
+
+        <dl className="about__facts">
+          {facts.map((fact) => (
+            <div className="about__fact" key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default About;

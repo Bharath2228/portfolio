@@ -1,52 +1,42 @@
 .scrollup {
     position: fixed;
-    right: 2.5rem;
-    bottom: -20%;
-    background-color: var(--title-color);
-    opacity: 0.8;
-    padding: 0.3rem 0.5rem;
-    border-radius: 0.4rem;
-    z-index: var(--z-toolip);
-    transition: 0.4s;
-  }
-  
-  .scrollup__icon {
-    font-size: 1.5rem;
-    color: var(--container-color);
-  }
-  
-  .scrollup:hover {
-    background-color: var(--title-color-dark);
-  }
-  
-  /* Show Scroll */
-  .show-scroll {
-    bottom: 3rem;
-  }
-  
-  /*=============== BREAKPOINTS ===============*/
-  /* For large devices */
-  @media screen and (max-width: 992px) {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: var(--z-tooltip);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--container-color);
+    color: var(--title-color);
+    font-size: 1.3rem;
+    box-shadow: 0 12px 28px -14px var(--shadow-color);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.4s var(--ease-out), color 0.2s, border-color 0.2s;
+}
+
+.scrollup--show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.scrollup:hover {
+    border-color: var(--title-color);
+}
+
+.scrollup:active {
+    transform: scale(0.94);
+}
+
+@media screen and (max-width: 860px) {
     .scrollup {
-      right: 1.5rem;
-      padding: 0.25rem 0.4rem;
+        right: 1rem;
+        bottom: 1rem;
     }
-  
-    .scrollup__icon {
-      font-size: 1.25rem;
-    }
-  }
-  
-  /* For medium devices */
-  @media screen and (max-width: 768px) {
-    .show-scroll {
-      bottom: 4rem;
-    }
-  }
-  
-  /* For small devices */
-  @media screen and (max-width: 350px) {
-    .scrollup {
-      right: 1rem;
-    }
-  }
+}

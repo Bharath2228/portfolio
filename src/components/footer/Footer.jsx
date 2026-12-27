@@ -5,15 +5,12 @@ const Footer = () => {
     return (
         <footer className="footer">
             <div className="container footer__inner">
-                <p className="footer__name">Bharath Prakash</p>
-
+                <p>&copy; {new Date().getFullYear()} Bharath Prakash</p>
                 <nav className="footer__nav" aria-label="Footer">
-                    <a href="/#projects">Projects</a>
-                    <a href="/#experience">Experience</a>
-                    <a href="/#contact">Contact</a>
+                    <a href="https://github.com/Bharath2228" target="_blank" rel="noreferrer">GitHub</a>
+                    <a href="https://www.linkedin.com/in/bharath-prakash-450596263/" target="_blank" rel="noreferrer">LinkedIn</a>
+                    <a href="/#top">Back to top</a>
                 </nav>
-
-                <p className="footer__copy">&copy; {new Date().getFullYear()} Bharath Prakash. All rights reserved.</p>
             </div>
         </footer>
     )

@@ -1,100 +1,138 @@
-.projects .container {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-}
+/*================ PROJECTS (BENTO) ================*/
+/* Row 1: VoxArm wide (2 cols) + Storage Scout. Row 2: three equal tiles.
+   Exactly five tiles for five projects. */
 
-.project-grid {
+.bento {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
 }
 
-.subhead {
-    font-size: var(--normal-font-size);
-    font-weight: var(--font-semi-bold);
-    color: var(--title-color);
-    margin-top: 0.5rem;
+.tile--wide {
+    grid-column: span 2;
 }
 
-.project-card {
+.tile__link {
     display: flex;
     flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
-    border-radius: 0.85rem;
-    overflow: hidden;
-    transition: border-color 0.2s, transform 0.2s;
-    text-decoration: none;
+    background: var(--container-color);
+    transition: border-color 0.25s, box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
 }
 
-.project-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+.tile__link:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--card-shadow);
+    transform: translateY(-3px);
 }
 
-.project-card__media {
+/* Media grows to fill the tile, so tiles in one row end level */
+.tile__media {
+    flex: 1 0 auto;
     aspect-ratio: 16 / 10;
-    width: 100%;
-    background-color: var(--border-color);
     overflow: hidden;
+    background: var(--chip-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
-.project-card__img {
+.tile--wide .tile__media {
+    aspect-ratio: auto;
+    flex: 1;
+    min-height: 260px;
+}
+
+.tile__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.8s var(--ease-out);
 }
 
-.project-card__placeholder {
-    width: 100%;
-    height: 100%;
+.tile__link:hover .tile__media img {
+    transform: scale(1.03);
+}
+
+/* No screenshot: tinted accent field with an icon */
+.tile__media--plain {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.25rem;
-    color: var(--text-color);
+    color: var(--accent);
+    background:
+        radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 70%),
+        var(--accent-soft);
 }
 
-.project-card__head {
+.tile__body {
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.tile__head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem;
+    gap: 1rem;
 }
 
-.project-card__head-text {
-    min-width: 0;
-}
-
-.project-card__meta {
-    font-size: var(--small-font-size);
-    color: var(--text-color);
-    margin-bottom: 0.3rem;
-}
-
-.project-card__title {
-    font-size: 1.05rem;
-    font-weight: var(--font-semi-bold);
+.tile__title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
     color: var(--title-color);
-    line-height: 1.3;
 }
 
-.project-card__chevron {
+.tile__arrow {
     flex-shrink: 0;
-    font-size: 1.1rem;
-    color: var(--text-color);
     margin-top: 0.15rem;
-    transition: color 0.2s;
+    color: var(--muted-color);
+    transition: color 0.2s, transform 0.25s var(--ease-out);
 }
 
-.project-card:hover .project-card__chevron {
+.tile__link:hover .tile__arrow {
     color: var(--accent);
+    transform: translate(2px, -2px);
 }
 
-@media screen and (max-width: 480px) {
-    .project-grid {
-        grid-template-columns: 1fr;
+.tile__summary {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.tile__stack {
+    margin-top: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--muted-color);
+}
+
+@media screen and (max-width: 900px) {
+    .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile--wide {
+        grid-column: 1 / -1;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .bento {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tile--wide .tile__media {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
     }
 }
