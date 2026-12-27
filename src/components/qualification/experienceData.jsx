@@ -16,7 +16,7 @@ export const experienceDetails = {
         image: WlriCellImage,
         imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, empty cup slots, a cleaning basket and a dishwasher labelled on the rig.",
         summary: "O' BARRO is a 7-DoF Kassow cobot (KR1410) working as a bartender's waiter. It serves beer and other drinks, then clears the empty glasses into a basket for the dishwasher. A ceiling camera spots the cups on the bench. The arm fills the empty ones at the beer tap and brings them back, and when nobody is waiting for a drink it loads the used ones into the basket.",
-        description: "I built the robot's control software end to end, from the C++ interface that drives the arm to the automated program that decides when to pour and when to clean. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
+        description: "I rebuilt the robot's control software end to end, from the C++ interface that drives the arm to the automated program that decides when to pour and when to clean. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
         annotations: [
             {
                 label: "Robot arm",
@@ -24,7 +24,7 @@ export const experienceDetails = {
             },
             {
                 label: "Gripper",
-                detail: "The hand at the end of the arm. It holds one cup at a time, and a sensor tells the software whether a cup is really there.",
+                detail: "The hand at the end of the arm. Its two fingers close to grip a cup and open to let it go. The cup is wider at the top, so it sits between the fingers without slipping through. A sensor tells the software whether a cup is really there.",
             },
             {
                 label: "GigE Vision camera",
@@ -85,7 +85,7 @@ export const experienceDetails = {
                 bullets: [
                     "With no drink to serve and a basket in place, the arm takes a used cup from one of the four empty cup slots and runs the same gripper check",
                     "It turns the cup over and takes it to the magnet remover",
-                    "The cup is loosened at a second fixture, then carried across to the basket",
+                    "At the magnet remover, the gripper opens and the arm moves the cup down and back up to work it loose. Then it grips the cup again and carries it to the basket",
                     "Cups go into basket slots one to ten in order. After the tenth, washing stops until the basket is changed",
                     "Once the basket has been gone for 15 seconds, the count starts again from slot one",
                 ],
@@ -115,6 +115,14 @@ export const experienceDetails = {
                     "It compares that embedding with labelled example photos of the same slot using k-nearest neighbours, to tell an empty cup from a full one or no cup at all",
                     "Unclear images, such as a hand in the way, come back as unknown. A slot only changes state after two matching frames in a row",
                     "The node reconnects on its own if the camera drops out, and reports no cups at all until it is back",
+                ],
+            },
+            {
+                heading: "Outcome",
+                bullets: [
+                    "At Robotik-Tag 2026, O' BARRO served 50 to 60 people. It finished every job without anyone stepping in",
+                    "The earlier version sent each move straight to Kassow's controller through ROS 2. I migrated it to MoveIt 2 and connected it to the robot through the KORD API, so moves are now planned and speed-limited before the arm runs them",
+                    "One drink takes about 1 minute 10 seconds. The arm's speed is limited, and that sets the pace",
                 ],
             },
         ],
