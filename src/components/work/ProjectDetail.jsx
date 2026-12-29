@@ -2,6 +2,8 @@ import React from 'react'
 import { Link, useParams } from 'react-router-dom'
 import '../shared/detail.css'
 import { allProjects } from './Data'
+import ProjectStory, { StoryFigure } from './ProjectStory'
+import Figure from '../shared/Figure'
 import DetailNext from '../shared/DetailNext'
 
 const BackLink = () => (
@@ -29,6 +31,39 @@ const ProjectDetail = () => {
         )
     }
 
+    // A project with a full write-up gets its own page layout.
+    if (project.story) {
+        const { name, tagline, byline, why, skills, hero, sections } = project.story
+        return (
+            <article className="section detail">
+                <div className="container">
+                    <BackLink />
+                    <header className="story-hero">
+                        <div className="story-hero__halves">
+                            <div className="story-hero__text">
+                                <h1>{name}</h1>
+                                <p className="story-hero__tagline">{tagline}</p>
+                                <p className="story-hero__description">{project.description}</p>
+                                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn">
+                                    <i className="bx bxl-github" aria-hidden="true"></i>
+                                    Source on GitHub
+                                </a>
+                            </div>
+                            <StoryFigure item={hero} number={1} />
+                            <p className="story-hero__byline">{byline}</p>
+                        </div>
+                        <p className="story-hero__why">{why}</p>
+                        <ul className="chips story-hero__skills" aria-label="Skills used">
+                            {skills.map((skill) => <li className="chip" key={skill}>{skill}</li>)}
+                        </ul>
+                    </header>
+                    <ProjectStory sections={sections} />
+                    <DetailNext current={`/projects/${project.id}`} />
+                </div>
+            </article>
+        )
+    }
+
     const media = project.media?.gif || project.media?.image || project.image
     const meta = project.organisation || project.category
     const wide = project.mediaLayout === 'wide'
@@ -44,7 +79,9 @@ const ProjectDetail = () => {
                     <header className="detail__head">
                         <p className="detail__meta">{meta}</p>
                         <h1 className="detail__title">{project.title}</h1>
-                        <p className="detail__lead">{project.description || project.summary}</p>
+                        {(project.description || project.summary).split('\n\n').map((paragraph) => (
+                            <p className="detail__lead" key={paragraph}>{paragraph}</p>
+                        ))}
 
                         {(project.demo || project.github) && (
                             <div className="detail__links">
@@ -65,21 +102,23 @@ const ProjectDetail = () => {
                     </header>
 
                     {media && (
-                        <a
-                            href={media}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="detail__media detail__media--side"
-                            aria-label={`Open the ${project.title} ${project.media?.gif ? "demo" : "screenshot"} at full size`}
-                        >
-                            <img
-                                src={media}
-                                alt={project.media?.gif ? `Looping demo of ${project.title}` : `${project.title} preview`}
-                            />
-                            <span className="detail__zoom" aria-hidden="true">
-                                <i className="bx bx-expand-alt"></i> View full size
-                            </span>
-                        </a>
+                        <Figure number={1} caption={project.mediaCaption}>
+                            <a
+                                href={media}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="detail__media detail__media--side"
+                                aria-label={`Open the ${project.title} ${project.media?.gif ? "demo" : "screenshot"} at full size`}
+                            >
+                                <img
+                                    src={media}
+                                    alt={project.media?.gif ? `Looping demo of ${project.title}` : `${project.title} preview`}
+                                />
+                                <span className="detail__zoom" aria-hidden="true">
+                                    <i className="bx bx-expand-alt"></i> View full size
+                                </span>
+                            </a>
+                        </Figure>
                     )}
                 </div>
 
@@ -114,9 +153,11 @@ const ProjectDetail = () => {
                         <div className="screens">
                             {project.gallery.map((item, index) => (
                                 <div className="screens__row" key={item.image}>
-                                    <div className="screens__media">
-                                        <img src={item.image} alt={item.label || project.title} className="screens__img" loading="lazy" />
-                                    </div>
+                                    <Figure number={index + 2} caption={item.figure}>
+                                        <div className="screens__media">
+                                            <img src={item.image} alt={item.label || project.title} className="screens__img" loading="lazy" />
+                                        </div>
+                                    </Figure>
                                     <div className="screens__copy">
                                         <span className="screens__index" aria-hidden="true">
                                             {String(index + 1).padStart(2, '0')}

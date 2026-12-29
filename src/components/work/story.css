@@ -1,0 +1,512 @@
+/*================ PROJECT CASE STUDY ================*/
+
+/*---------- Opening ----------*/
+/* Two equal halves. The first row is as tall as the text, and at least as tall as
+   the video, so both start and end together. The small lines share the second row. */
+.story-hero__halves {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 3rem;
+    row-gap: 0.75rem;
+}
+
+.story-hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.story-hero__text h1 {
+    margin: -0.12em 0 0 -0.04em;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    color: var(--title-color);
+}
+
+.story-hero__tagline {
+    margin-top: 0.75rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: var(--accent);
+}
+
+.story-hero__description {
+    margin: 1.25rem 0 1.5rem;
+    font-size: clamp(1.075rem, 1.5vw, 1.2rem);
+    line-height: 1.6;
+    color: var(--title-color);
+}
+
+.story-hero__text .btn {
+    margin-top: auto;
+}
+
+.story-hero__halves .figure {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-column: 2;
+    grid-template-rows: subgrid;
+}
+
+.story-hero__halves .story-frame {
+    position: relative;
+}
+
+/* Keeps the frame at least 4:3, and lets it grow with the text */
+.story-hero__halves .story-frame::before {
+    content: "";
+    display: block;
+    padding-top: 75%;
+}
+
+.story-hero__halves .story-frame video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-hero__halves .figure__caption,
+.story-hero__byline {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-color);
+}
+
+.story-hero__why {
+    margin-top: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--title-color);
+}
+
+.story-hero__skills {
+    margin-top: 0.9rem;
+}
+
+/*---------- Pictures, videos, charts ----------*/
+.story-frame {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--chip-color);
+}
+
+.story-frame--zoom {
+    cursor: zoom-in;
+}
+
+.story-frame--zoom:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.story-frame img,
+.story-frame video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.story-frame--chart {
+    padding: 1.25rem 1rem 0.75rem;
+    border: 1px solid var(--border-color);
+    background: var(--container-color);
+}
+
+.chart {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.chart text {
+    font-family: var(--body-font);
+    font-size: 15px;
+    fill: var(--muted-color);
+}
+
+.chart .chart__note {
+    font-size: 16px;
+    font-weight: 600;
+    fill: var(--title-color);
+}
+
+.chart__grid {
+    stroke: var(--border-color);
+}
+
+.chart__line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.chart__mark {
+    fill: var(--accent);
+    stroke: var(--container-color);
+    stroke-width: 2;
+}
+
+.chart__mark--open {
+    fill: var(--container-color);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+}
+
+/*---------- Sections ----------*/
+.story-section {
+    padding-top: 5.5rem;
+}
+
+.story-section__head {
+    max-width: 720px;
+    margin-bottom: 2rem;
+}
+
+.story-section__head h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--title-color);
+}
+
+.story-section__head p {
+    margin-top: 0.75rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+}
+
+.story-section--beside {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 3.5rem;
+    align-items: start;
+}
+
+/*---------- Results ----------*/
+.story-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+}
+
+.story-results dt {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    white-space: nowrap;
+    color: var(--title-color);
+}
+
+.story-results dd {
+    line-height: 1.55;
+}
+
+/*---------- Tables ----------*/
+.story-growth,
+.story-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.story-growth th,
+.story-growth td,
+.story-table th,
+.story-table td {
+    padding: 1rem 1.5rem 1rem 0;
+    vertical-align: top;
+    line-height: 1.55;
+    font-weight: 400;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.story-growth thead th,
+.story-table thead th {
+    padding-top: 0;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+.story-growth tbody th {
+    width: 16%;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+.story-growth td:nth-child(2) {
+    width: 28%;
+}
+
+.story-growth tbody td:last-child {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--title-color);
+}
+
+.story-table tbody th {
+    width: 50%;
+    font-weight: 500;
+    color: var(--title-color);
+}
+
+.story-table--strong tbody th {
+    width: 74%;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.story-table--strong tbody td {
+    padding-right: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--title-color);
+}
+
+/*---------- One order, followed through the system ----------*/
+.story-trace__quote {
+    margin-bottom: 2rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+}
+
+.story-trace {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.story-trace li {
+    position: relative;
+    padding: 1.5rem 1.5rem 0 0;
+    border-top: 2px solid var(--accent);
+}
+
+.story-trace li::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.story-trace h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+.story-trace p {
+    font-size: 0.975rem;
+    line-height: 1.55;
+}
+
+.story-trace .story-trace__tools {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+/*---------- Build steps: the text stays while its pictures scroll ----------*/
+.story-chapters {
+    display: grid;
+    gap: 5.5rem;
+}
+
+.story-chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 3.5rem;
+    align-items: start;
+}
+
+.story-chapter__text {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+}
+
+.story-chapter__text h3 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: var(--title-color);
+}
+
+.story-chapter__number {
+    color: var(--accent);
+}
+
+.story-chapter__text h4 {
+    margin: 1.1rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--title-color);
+}
+
+.story-chapter__text p {
+    line-height: 1.6;
+}
+
+.story-chapter__text .story-chapter__result {
+    color: var(--title-color);
+}
+
+.story-chapter__text .story-chapter__tools {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+.story-chapter__media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.25rem;
+}
+
+.story-chapter__media > * {
+    grid-column: 1 / -1;
+}
+
+.story-chapter__media > .story-chapter__half {
+    grid-column: auto;
+}
+
+.story + .detail-next {
+    margin-top: 5.5rem;
+}
+
+/* A short window can't hold the whole text, so it scrolls normally there */
+@media screen and (max-height: 780px) {
+    .story-chapter__text {
+        position: static;
+    }
+}
+
+/*---------- Responsive ----------*/
+@media screen and (max-width: 860px) {
+    .story-hero__halves,
+    .story-section--beside,
+    .story-chapter {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1.5rem;
+    }
+
+    .story-hero__halves .figure {
+        display: block;
+        grid-row: auto;
+        grid-column: auto;
+    }
+
+    .story-hero__halves .figure__caption {
+        margin-top: 0.75rem;
+    }
+
+    .story-hero__byline {
+        grid-row: 2;
+    }
+
+    .story-section {
+        padding-top: 4rem;
+    }
+
+    .story + .detail-next {
+        margin-top: 4rem;
+    }
+
+    .story-section--beside .story-section__head {
+        margin-bottom: 0;
+    }
+
+    .story-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .story-chapters {
+        gap: 4rem;
+    }
+
+    .story-chapter__text {
+        position: static;
+    }
+
+    .story-trace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-trace li {
+        padding: 0 0 1.75rem 1.5rem;
+        border-top: 0;
+        border-left: 2px solid var(--accent);
+    }
+
+    .story-trace li:last-child {
+        padding-bottom: 0;
+    }
+
+    .story-trace li::before {
+        top: 0.4rem;
+        left: -7px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .story-chapter__media > .story-chapter__half {
+        grid-column: 1 / -1;
+    }
+
+    .chart text,
+    .chart .chart__note {
+        font-size: 24px;
+    }
+
+    .story-growth thead {
+        display: none;
+    }
+
+    .story-growth tr {
+        display: block;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .story-growth tbody th,
+    .story-growth tbody td,
+    .story-growth td:nth-child(2) {
+        display: block;
+        width: auto;
+        padding: 0 0 0.5rem;
+        border: 0;
+    }
+
+    .story-growth td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 400;
+        color: var(--muted-color);
+    }
+}
