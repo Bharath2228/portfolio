@@ -56,13 +56,6 @@
     margin-bottom: 0.9rem;
 }
 
-.detail__role {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--title-color);
-    margin-bottom: 1.1rem;
-}
-
 .detail__lead {
     font-size: 1.1rem;
     line-height: 1.65;
@@ -344,6 +337,24 @@
     font-size: 1rem;
     line-height: 1.6;
     color: var(--text-color);
+}
+
+/*---------- Numbered figures ----------*/
+.figure {
+    min-width: 0;
+}
+
+.figure__caption {
+    max-width: 820px;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--muted-color);
+}
+
+.figure__number {
+    font-weight: 600;
+    color: var(--title-color);
 }
 
 /*---------- Next page ----------*/

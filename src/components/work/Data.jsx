@@ -1,42 +1,26 @@
 import Work1 from '../../assets/e-code.webp'
 import Work2 from '../../assets/film.webp'
-import ArmImage from '../../assets/arm-rviz.webp'
-import ArmThumbnail from '../../assets/arm-rviz-thumb.webp'
+import ArmThumbnail from '../../assets/voxpick-order-thumb.webp'
 import StorageScoutImage from '../../assets/storage-scout.png'
 import StorageScoutThumbnail from '../../assets/storage-scout-thumb.png'
 import StorageScoutFileTypesImage from '../../assets/storage-scout-file-types.png'
 import StorageScoutExclusionsImage from '../../assets/storage-scout-exclusions.png'
 import StorageScoutExportImage from '../../assets/storage-scout-export.png'
+import { voxpickStory } from './voxpickStory'
 
 // Robotics and software work from the CV, told as a spec sheet rather than
 // bullet points. Private work has no link.
 export const featuredProjects = [
     {
         id: 'arm',
-        title: "VoxArm: vision-grounded, voice-controlled robotic arm",
-        organisation: "Project, May - Sep 2026",
-        image: ArmImage,
+        title: "VoxPick: a robot arm that packs orders by voice",
+        organisation: "Personal project, May - Dec 2026",
         thumbnail: ArmThumbnail,
-        summary: "A 3-DoF pick-and-place arm in ROS 2 that finds objects by colour through a camera and plans Cartesian picks for voice- or text-commanded requests.",
-        description: "VoxArm is a vision-grounded pick-and-place system for a 3-DoF robotic arm in ROS 2, combining real-time object detection with MoveIt Cartesian motion planning so the arm can act on voice- or text-commanded picks. The full stack — simulation, planning, perception and voice — runs containerized in Docker with GPU-accelerated rendering.",
-        features: [
-            "OpenCV pipeline for multi-color segmentation and centroid extraction, with calibrated pixel-to-world transforms for real-time localization of 16+ objects across 4 colors",
-            "Collision-aware multi-object motion planning under the arm's 3-DoF kinematic constraint, using MoveIt collision objects and a workspace redesign; fixed a kinematic-frame bug that was causing Cartesian goal errors",
-            "Simulation environment modelled in Gazebo/URDF/SDF, with the full stack (simulation, planning, perception, voice) containerized in Docker with GPU-accelerated rendering",
-            "In progress: extending the system with MoveIt Task Constructor, Behavior Trees, and closed-loop grasp verification with autonomous retry via continuous camera feedback",
-        ],
-        specs: [
-            { label: "Model", value: "URDF/Xacro 3-DoF arm, simulated in Gazebo/SDF" },
-            { label: "Perception", value: "OpenCV multi-color segmentation and centroid extraction, calibrated pixel-to-world transform, 16+ objects across 4 colors" },
-            { label: "Planning", value: "MoveIt Cartesian motion planning, collision-aware for multi-object scenes" },
-            { label: "Deployment", value: "Full stack containerized in Docker with GPU-accelerated rendering" },
-        ],
-        techStack: ["ROS 2", "MoveIt (Cartesian planning)", "OpenCV", "Gazebo / SDF", "URDF/Xacro", "Docker", "C++", "Python"],
-        github: "https://github.com/Bharath2228/3-dof-bot",
-        media: {
-            image: ArmImage,
-            gif: "/media/arm-demo.gif",
-        },
+        summary: "Say \"two coffee cans and a tea box\" and a simulated 5-joint arm finds them with a depth camera, picks them up and packs them. Built with ROS 2, MoveIt 2 and a YOLO11 detector I trained myself.",
+        description: "VoxPick understands a spoken order, finds each product on a crowded table and packs it. It grew from a simple arm I built in a course. I designed the rest: the order handling, the vision, the pick planning, and a feedback loop that checks every pick and tries again if it fails.",
+        story: voxpickStory,
+        techStack: ["ROS 2", "MoveIt 2", "YOLO11", "Behavior Trees", "MoveIt Task Constructor", "OpenCV", "Gazebo", "ros2_control", "tf2", "Alexa Skills Kit", "Docker", "C++", "Python"],
+        github: "https://github.com/Bharath2228/voxpick",
     },
     {
         id: 'storage',
@@ -47,31 +31,35 @@ export const featuredProjects = [
         // goes under the title at a wider, capped size instead.
         mediaLayout: 'wide',
         thumbnail: StorageScoutThumbnail,
+        mediaCaption: "The main window after a scan, with the folder tree on the left, the results in the middle and the filters on the right",
         summary: "A desktop tool to audit and clean up research data across local, NAS and network drives.",
-        description: "Storage Scout is a Windows desktop application for scanning, reviewing, exporting and safely cleaning up local folders, mapped drives and NAS shares. It builds a local SQLite index so large directory trees can be searched, filtered and exported without repeatedly walking the storage device.",
+        description: "Storage Scout is a Windows desktop app that shows what is taking up space on local folders, mapped drives and NAS shares, and helps clear it out. It scans a directory tree once into a local SQLite index. Searches, filters and exports then run against that index instead of walking the drive again.",
         features: [
             "Tree, files-only or folders-only views, filterable by show-all, inactive, empty, videos, age threshold, search text and file extension",
-            "File Types view breaking down every extension by share of total size, size and file count, with a type selectable to show its matching files",
+            "File Types view that lists every extension by size, share of the total and file count. Selecting one shows its files",
             "Scan exclusions for folder names, extensions and minimum file size, applied on rescan",
             "CSV export for listings, file-type breakdowns, folder summaries, delete audit records and scan history",
-            "Deletes move items to the Windows Recycle Bin, gated behind a username/password authorization flow with audit logging",
+            "Deleting asks for a username and password, moves items to the Windows Recycle Bin and writes an audit record",
             "Light and dark themes, with Windows notification support",
         ],
         gallery: [
             {
                 image: StorageScoutFileTypesImage,
+                figure: "The File Types window for a 6.4 GB scan with 188 file types",
                 label: "Review by file type",
-                caption: "Every extension ranked by share of total size, with size and file counts, and a type selectable to show its matching files.",
+                caption: "Extensions ranked by their share of the total size. Select one to see the files behind it.",
             },
             {
                 image: StorageScoutExclusionsImage,
+                figure: "The Exclusions panel with four active rules",
                 label: "Tune what gets scanned",
-                caption: "Folder names, file extensions and a minimum file size threshold to skip, applied on the next re-scan.",
+                caption: "Skip folders by name, files by extension, or anything under a minimum size. Changes apply on the next scan.",
             },
             {
                 image: StorageScoutExportImage,
+                figure: "The Export CSV window with its scope and column options",
                 label: "Export the results",
-                caption: "Export type, scope (current page, filtered results or entire scan) and which columns to include in the report.",
+                caption: "Choose the report type, the columns, and whether to export the current page, the filtered results or the entire scan.",
             },
         ],
         specs: [
@@ -87,13 +75,12 @@ export const featuredProjects = [
         title: "Encrypted control and telemetry link for UAVs",
         organisation: "Hochschule Offenburg · IUAS · ivESK",
         icon: "bx bx-shield-quarter",
-        summary: "A hardened DTLS 1.3 encryption layer built directly into PX4 flight-controller firmware, securing a drone's control and telemetry link without touching flight-critical code.",
-        description: "Integrated DTLS 1.3 with pre-shared-key authentication into the PX4 firmware running on a Cube Orange+ flight controller (ARM Cortex-M7), encrypting the control and telemetry link between a ground station and the aircraft without disrupting flight-critical code paths. A transparent ground-station relay lets standard tools fly over the encrypted link with no changes on the tooling side.",
+        summary: "DTLS 1.3 built into PX4 flight-controller firmware, so the control and telemetry link between a drone and its ground station is encrypted.",
+        description: "I integrated DTLS 1.3 into the PX4 firmware on a Cube Orange+ flight controller, encrypting the control and telemetry link to the ground station without disrupting flight-critical code paths. On the ground, a relay handles the encryption, so QGroundControl and MAVProxy work over the link unmodified.",
         features: [
-            "DTLS 1.3 with pre-shared-key authentication integrated directly into PX4 firmware on a Cube Orange+ (ARM Cortex-M7) flight controller",
-            "Encrypts the control and telemetry link without disrupting flight-critical code paths",
-            "Transparent ground-station relay lets QGroundControl and MAVProxy fly over the encrypted link with zero changes to the tooling",
-            "In progress: extending to certificate-based authentication for multi-vehicle deployments",
+            "Aircraft and ground station authenticate each other with a pre-shared key",
+            "The relay is transparent to MAVLink tools: they connect to it as usual and never see the encryption",
+            "In progress: certificate-based authentication, for deployments with more than one vehicle",
         ],
         specs: [
             { label: "Flight controller", value: "Cube Orange+ (ARM Cortex-M7) running PX4" },
@@ -108,12 +95,13 @@ export const otherProjects = [
     {
         id: 'e-codershelf',
         image: Work1,
+        mediaCaption: "The E-CoderShelf home page, with the featured eBooks below the intro",
         title: "E-CoderShelf",
         category: "Web",
-        description: "e-CoderShelf is a React-based online bookshelf for developers to browse, manage and track coding books and resources, with user authentication against a mock REST backend.",
+        description: "E-CoderShelf is an online bookshelf for coding books, built in React. Users register, log in and browse the collection, with json-server standing in for a real backend.",
         features: [
             "User registration and login with JWT-based tokens via json-server-auth",
-            "Browsing a curated collection of coding books and resources served from a local JSON database",
+            "Books and resources served from a local JSON database",
             "Client-side routing across multiple pages with React Router DOM v6",
             "Toast notifications for login, logout and error states",
             "Responsive UI styled with Tailwind CSS and Bootstrap Icons, deployed on Netlify",
@@ -125,12 +113,13 @@ export const otherProjects = [
     {
         id: 'film-vault',
         image: Work2,
+        mediaCaption: "The Film Vault home page with its movie posters",
         title: "Film Vault",
         category: "Web",
-        description: "FilmVault is a React movie browser that lists a large catalogue of films with synopses, plus a dedicated detail page per title.",
+        description: "Film Vault is a movie browser built in React. The home page shows posters with short synopses, and each film has its own page.",
         features: [
-            "Home page listing a large catalogue of movies with poster art and synopses",
-            "Dedicated movie detail page for each title",
+            "Catalogue page with poster art and synopses",
+            "Detail page for each film",
             "Client-side routing with React Router DOM",
         ],
         techStack: ["React 18", "React Router DOM", "Tailwind CSS", "Netlify"],
