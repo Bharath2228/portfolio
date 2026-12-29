@@ -8,18 +8,13 @@ import Reveal from '../shared/Reveal'
 
 const projectImage = (project) => project.thumbnail || project.media?.image || project.image
 
-// Bento: the lead project gets a wide tile, the rest fill a 3-column grid.
-// Five projects, five tiles; a project with no screenshot gets a tinted
-// tile with an icon instead of an empty image box.
-const tileSizes = {
-    arm: 'tile--wide',
-}
-
+// A project with no screenshot gets a tinted field with an icon instead of an
+// empty image box.
 const ProjectTile = ({ project, index }) => {
     const image = projectImage(project)
 
     return (
-        <Reveal as="li" className={`tile ${tileSizes[project.id] || ''}`} delay={index * 60}>
+        <Reveal as="li" className="tile" delay={index * 60}>
             <Link className="tile__link" to={`/projects/${project.id}`}>
                 <div className={`tile__media${image ? '' : ' tile__media--plain'}`}>
                     {image ? (
@@ -43,25 +38,32 @@ const ProjectTile = ({ project, index }) => {
     )
 }
 
-const Work = () => {
-    const projects = [...featuredProjects, ...otherProjects]
+const Work = () => (
+    <section className="section" id="projects">
+        <div className="container">
+            <SectionHead
+                title="Featured projects"
+                lead="A robot arm that packs spoken orders, and an encrypted control link for drones."
+            />
+            <ul className="tiles tiles--featured">
+                {featuredProjects.map((project, index) => (
+                    <ProjectTile project={project} index={index} key={project.id} />
+                ))}
+            </ul>
 
-    return (
-        <section className="section" id="projects">
-            <div className="container">
+            <div className="projects__other">
                 <SectionHead
-                    title="Selected projects"
-                    lead="Robotics, embedded security and tooling work, plus two earlier web apps."
+                    title="Other projects"
+                    lead="A desktop tool for research data, and two earlier web apps."
                 />
-
-                <ul className="bento">
-                    {projects.map((project, index) => (
+                <ul className="tiles">
+                    {otherProjects.map((project, index) => (
                         <ProjectTile project={project} index={index} key={project.id} />
                     ))}
                 </ul>
             </div>
-        </section>
-    )
-}
+        </div>
+    </section>
+)
 
 export default Work

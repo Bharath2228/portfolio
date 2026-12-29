@@ -8,8 +8,7 @@ import StorageScoutExclusionsImage from '../../assets/storage-scout-exclusions.p
 import StorageScoutExportImage from '../../assets/storage-scout-export.png'
 import { voxpickStory } from './voxpickStory'
 
-// Robotics and software work from the CV, told as a spec sheet rather than
-// bullet points. Private work has no link.
+// The robotics work, shown first on the home page. Private work has no link.
 export const featuredProjects = [
     {
         id: 'arm',
@@ -22,6 +21,28 @@ export const featuredProjects = [
         techStack: ["ROS 2", "MoveIt 2", "YOLO11", "Behavior Trees", "MoveIt Task Constructor", "OpenCV", "Gazebo", "ros2_control", "tf2", "Alexa Skills Kit", "Docker", "C++", "Python"],
         github: "https://github.com/Bharath2228/voxpick",
     },
+    {
+        id: 'uav-link',
+        title: "Encrypted control and telemetry link for UAVs",
+        organisation: "Hochschule Offenburg · IUAS · ivESK",
+        icon: "bx bx-shield-quarter",
+        summary: "DTLS 1.3 built into PX4 flight-controller firmware, so the control and telemetry link between a drone and its ground station is encrypted.",
+        description: "I integrated DTLS 1.3 into the PX4 firmware on a Cube Orange+ flight controller, encrypting the control and telemetry link to the ground station without disrupting flight-critical code paths. On the ground, a relay handles the encryption, so QGroundControl and MAVProxy work over the link unmodified.",
+        features: [
+            "Aircraft and ground station authenticate each other with a pre-shared key",
+            "The relay is transparent to MAVLink tools: they connect to it as usual and never see the encryption",
+            "In progress: certificate-based authentication, for deployments with more than one vehicle",
+        ],
+        specs: [
+            { label: "Flight controller", value: "Cube Orange+ (ARM Cortex-M7) running PX4" },
+            { label: "Encryption", value: "DTLS 1.3 with pre-shared-key authentication, via WolfSSL" },
+            { label: "Ground tooling", value: "QGroundControl and MAVProxy, unmodified, over the encrypted relay" },
+        ],
+        techStack: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL", "Embedded C", "ARM Cortex-M7"],
+    },
+];
+
+export const otherProjects = [
     {
         id: 'storage',
         title: "Storage Scout: research data audit tool",
@@ -71,33 +92,12 @@ export const featuredProjects = [
         github: "https://github.com/Bharath2228/storage-scout",
     },
     {
-        id: 'uav-link',
-        title: "Encrypted control and telemetry link for UAVs",
-        organisation: "Hochschule Offenburg · IUAS · ivESK",
-        icon: "bx bx-shield-quarter",
-        summary: "DTLS 1.3 built into PX4 flight-controller firmware, so the control and telemetry link between a drone and its ground station is encrypted.",
-        description: "I integrated DTLS 1.3 into the PX4 firmware on a Cube Orange+ flight controller, encrypting the control and telemetry link to the ground station without disrupting flight-critical code paths. On the ground, a relay handles the encryption, so QGroundControl and MAVProxy work over the link unmodified.",
-        features: [
-            "Aircraft and ground station authenticate each other with a pre-shared key",
-            "The relay is transparent to MAVLink tools: they connect to it as usual and never see the encryption",
-            "In progress: certificate-based authentication, for deployments with more than one vehicle",
-        ],
-        specs: [
-            { label: "Flight controller", value: "Cube Orange+ (ARM Cortex-M7) running PX4" },
-            { label: "Encryption", value: "DTLS 1.3 with pre-shared-key authentication, via WolfSSL" },
-            { label: "Ground tooling", value: "QGroundControl and MAVProxy, unmodified, over the encrypted relay" },
-        ],
-        techStack: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL", "Embedded C", "ARM Cortex-M7"],
-    },
-];
-
-export const otherProjects = [
-    {
         id: 'e-codershelf',
         image: Work1,
         mediaCaption: "The E-CoderShelf home page, with the featured eBooks below the intro",
         title: "E-CoderShelf",
         category: "Web",
+        summary: "An online bookshelf for coding books, built in React. Users register, log in and browse the collection.",
         description: "E-CoderShelf is an online bookshelf for coding books, built in React. Users register, log in and browse the collection, with json-server standing in for a real backend.",
         features: [
             "User registration and login with JWT-based tokens via json-server-auth",

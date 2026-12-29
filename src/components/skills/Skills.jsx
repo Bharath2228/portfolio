@@ -3,11 +3,11 @@ import "./skill-groups.css";
 import SectionHead from "../shared/SectionHead";
 import Reveal from "../shared/Reveal";
 
-// Grouped as in the CV's Technical Skills section
+// Grouped as in the CV's Technical Skills section, plus what the project pages show
 const groups = [
     {
         title: "Robotics",
-        items: ["ROS 2", "ros2_control", "MoveIt 2", "OMPL", "Pilz Industrial Motion Planner", "MoveIt Task Constructor", "Behavior Trees", "URDF/Xacro", "SDF", "RViz2", "Gazebo / Ignition"],
+        items: ["ROS 2", "ros2_control", "MoveIt 2", "OMPL", "Pilz Industrial Motion Planner", "MoveIt Task Constructor", "Behavior Trees", "Inverse kinematics", "Collision checking", "tf2", "URDF/Xacro", "SDF", "RViz2", "Gazebo / Ignition", "Kassow KORD API"],
     },
     {
         title: "Real-time systems",
@@ -15,23 +15,23 @@ const groups = [
     },
     {
         title: "Perception and ML",
-        items: ["OpenCV", "PyTorch (ResNet18)", "Image processing", "Colour-space analysis", "Contour detection", "Object localization"],
+        items: ["OpenCV", "PyTorch (ResNet18)", "YOLO11", "DINOv3", "Synthetic training data", "Depth cameras", "GigE Vision cameras", "Image processing", "Colour-space analysis", "Contour detection", "Object localization"],
     },
     {
         title: "Embedded",
-        items: ["Arduino", "UART / serial", "Digital I/O", "Relay control", "IMU sensors", "Temperature sensors", "Distance sensors"],
+        items: ["Embedded C", "ARM Cortex-M7", "Arduino", "UART / serial", "Digital I/O", "Relay control", "IMU sensors", "Temperature sensors", "Distance sensors"],
     },
     {
         title: "UAV and security",
-        items: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL"],
+        items: ["PX4", "Cube Orange+", "DTLS 1.3", "WolfSSL", "MAVLink", "QGroundControl", "MAVProxy"],
     },
     {
         title: "Languages",
-        items: ["C++", "Python", "SQL / T-SQL"],
+        items: ["C++", "Python", "SQL / T-SQL", "JavaScript"],
     },
     {
         title: "Software",
-        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "HDF5", "Git"],
+        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "HDF5", "Alexa Skills Kit", "Flask", "React", "Tailwind CSS", "pytest", "Git"],
     },
     {
         title: "Data and infra",

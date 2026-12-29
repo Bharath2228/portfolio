@@ -1,15 +1,18 @@
-/*================ PROJECTS (BENTO) ================*/
-/* Row 1: VoxPick wide (2 cols) + Storage Scout. Row 2: three equal tiles.
-   Exactly five tiles for five projects. */
+/*================ PROJECTS ================*/
+/* Two large featured tiles, then the other projects three to a row */
 
-.bento {
+.tiles {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
 }
 
-.tile--wide {
-    grid-column: span 2;
+.tiles--featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects__other {
+    margin-top: 5rem;
 }
 
 .tile__link {
@@ -29,19 +32,13 @@
     transform: translateY(-3px);
 }
 
-/* Media grows to fill the tile, so tiles in one row end level */
+/* One shape for every picture, so the tiles in a row line up */
 .tile__media {
-    flex: 1 0 auto;
+    flex: none;
     aspect-ratio: 16 / 10;
     overflow: hidden;
     background: var(--chip-color);
     border-bottom: 1px solid var(--border-color);
-}
-
-.tile--wide .tile__media {
-    aspect-ratio: auto;
-    flex: 1;
-    min-height: 260px;
 }
 
 .tile__media img {
@@ -68,6 +65,9 @@
 }
 
 .tile__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 1.35rem 1.5rem 1.5rem;
 }
 
@@ -103,36 +103,22 @@
     font-size: 0.95rem;
     line-height: 1.6;
     color: var(--text-color);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    overflow: hidden;
 }
 
 .tile__stack {
-    margin-top: 0.9rem;
+    margin-top: auto;
+    padding-top: 0.9rem;
     font-size: 0.8rem;
     color: var(--muted-color);
 }
 
-@media screen and (max-width: 900px) {
-    .bento {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .tile--wide {
-        grid-column: 1 / -1;
-    }
-}
-
-@media screen and (max-width: 600px) {
-    .bento {
+@media screen and (max-width: 760px) {
+    .tiles,
+    .tiles--featured {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .tile--wide .tile__media {
-        aspect-ratio: 16 / 10;
-        min-height: 0;
+    .projects__other {
+        margin-top: 4rem;
     }
 }
