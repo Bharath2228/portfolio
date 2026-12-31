@@ -123,7 +123,7 @@ const ExperienceDetail = () => {
                     <p className="detail__lead">{entry.description}</p>
                 </header>
 
-                {/* The labelled photo and what each label means come first: the
+                {/* The labeled photo and what each label means come first: the
                     walkthroughs below use these names. */}
                 {entry.annotations && (
                     <section className="detail__row">

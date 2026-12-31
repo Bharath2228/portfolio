@@ -51,7 +51,7 @@ export const voxpickStory = {
             columns: ["The course arm", "What I turned it into"],
             rows: [
                 { label: "Arm", before: "3 joints", after: "5 joints, a gripper that turns to fit each product, and up to 1.7 m of reach" },
-                { label: "Seeing", before: "Nothing", after: "A depth camera and a neural network I trained myself" },
+                { label: "Seeing", before: "Nothing", after: "A depth camera and a YOLO11 network trained on 521 simulated pictures" },
                 { label: "Deciding", before: "One command, one fixed move", after: "Reads a whole order, checks every pick and tries again after a miss" },
                 { label: "Moving", before: "Stored positions", after: "Plans each pick around everything else on the table" },
             ],
@@ -254,7 +254,7 @@ export const voxpickStory = {
             items: [
                 { label: "Robot control", value: "ROS 2 nodes, topics and actions, URDF/Xacro modeling, ros2_control, Gazebo" },
                 { label: "Motion planning", value: "MoveIt 2, MoveIt Task Constructor, inverse kinematics, collision checking" },
-                { label: "Decision making", value: "Behavior trees with BehaviorTree.CPP, retries, safe cancelling" },
+                { label: "Decision making", value: "Behavior trees with BehaviorTree.CPP, retries, safe canceling" },
                 { label: "Computer vision", value: "OpenCV, depth cameras, tf2 transforms, YOLO11 training and evaluation, PyTorch" },
                 { label: "Voice and software", value: "Alexa Skills Kit, Flask, C++, Python, unit tests, Docker, Git" },
             ],

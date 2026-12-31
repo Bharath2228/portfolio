@@ -15,7 +15,7 @@ const groups = [
     },
     {
         title: "Perception and ML",
-        items: ["OpenCV", "PyTorch (ResNet18)", "YOLO11", "DINOv3", "Synthetic training data", "Depth cameras", "GigE Vision cameras", "Image processing", "Colour-space analysis", "Contour detection", "Object localization"],
+        items: ["OpenCV", "PyTorch (ResNet18)", "YOLO11", "DINOv3", "Synthetic training data", "Depth cameras", "GigE Vision cameras", "Image processing", "Color-space analysis", "Contour detection", "Object localization", "Coordinate-frame calibration"],
     },
     {
         title: "Embedded",
@@ -31,11 +31,11 @@ const groups = [
     },
     {
         title: "Software",
-        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "HDF5", "Alexa Skills Kit", "Flask", "React", "Tailwind CSS", "pytest", "Git"],
+        items: ["PyQt6", "Kivy", "SQLite", "Multithreading and concurrency", "WAL journaling", "HDF5", "Alexa Skills Kit", "Flask", "React", "Tailwind CSS", "pytest", "Git", "Codex", "LM Studio"],
     },
     {
         title: "Data and infra",
-        items: ["MySQL", "MSSQL", "Docker", "VMware Tanzu", "Microsoft Azure", "HPC"],
+        items: ["MySQL", "MSSQL", "Docker", "VMware Tanzu", "Microsoft Azure", "HPC", "Motion-capture data", "Force-plate data", "EMG data"],
     },
 ];
 

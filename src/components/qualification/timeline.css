@@ -50,26 +50,134 @@
     color: var(--text-color);
 }
 
+.xp__highlights {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    padding-left: 1.1rem;
+    list-style: disc;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.xp__highlights li::marker {
+    color: var(--muted-color);
+}
+
 .xp__tags {
     margin-top: 1rem;
 }
 
+/* Entry with its own page: the link in the heading covers the whole row */
+.xp__item--link {
+    position: relative;
+    grid-template-columns: 14rem minmax(0, 1fr) 16rem;
+    align-items: start;
+}
+
 .xp__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 1.1rem;
-    font-size: 0.95rem;
+    color: inherit;
+}
+
+.xp__link::after {
+    content: "";
+    position: absolute;
+    inset: -1.25rem;
+    z-index: 1;
+    border-radius: var(--radius-lg);
+}
+
+/* Hover fill, painted behind the row's own content */
+.xp__item--link {
+    isolation: isolate;
+}
+
+.xp__item--link::before {
+    content: "";
+    position: absolute;
+    inset: -1.25rem;
+    z-index: -1;
+    border-radius: var(--radius-lg);
+    background: var(--container-color);
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.xp__item--link:hover::before {
+    opacity: 1;
+}
+
+.xp__link svg {
+    display: inline-block;
+    vertical-align: -0.1em;
+    color: var(--muted-color);
+    transition: transform 0.25s var(--ease-out), color 0.25s;
+}
+
+.xp__item--link:hover .xp__link svg {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+}
+
+.xp__link:focus-visible {
+    outline: none;
+}
+
+.xp__link:focus-visible::after {
+    outline: 2px solid var(--accent);
+}
+
+.xp__photo {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+}
+
+.xp__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.8s var(--ease-out);
+}
+
+.xp__caption {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted-color);
+}
+
+.xp__hint {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--accent);
 }
 
-.xp__link svg {
+.xp__hint svg {
+    display: inline-block;
+    vertical-align: -0.1em;
     transition: transform 0.25s var(--ease-out);
 }
 
-.xp__link:hover svg {
+.xp__item--link:hover .xp__hint svg {
     transform: translateX(3px);
+}
+
+.xp__item--link:hover .xp__photo img {
+    transform: scale(1.03);
+}
+
+@media screen and (max-width: 1024px) {
+    .xp__item {
+        grid-template-columns: 11rem minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .xp__item--link {
+        grid-template-columns: 11rem minmax(0, 1fr) 10rem;
+    }
 }
 
 @media screen and (max-width: 768px) {
@@ -77,8 +185,25 @@
         gap: 2.5rem;
     }
 
-    .xp__item {
+    .xp__item,
+    .xp__item--link {
         grid-template-columns: minmax(0, 1fr);
         gap: 0.75rem;
+    }
+
+    .xp__figure {
+        margin-top: 0.5rem;
+    }
+
+    /* Full height would fill a phone screen, so show the upper arm only */
+    .xp__photo img {
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: 50% 0;
+    }
+
+    .xp__item--link::before,
+    .xp__link::after {
+        inset: -0.75rem;
     }
 }

@@ -14,7 +14,7 @@ export const experienceDetails = {
         place: "Offenburg, Germany",
         period: "Mar 2026 - Present",
         image: WlriCellImage,
-        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, empty cup slots, a cleaning basket and a dishwasher labelled on the rig.",
+        imageAlt: "Annotated photo of the WLRI pick-and-place cell: a Kassow cobot with a GigE Vision camera, gripper, magnet removal setup, bottoms-up draft beer dispenser, drinking cup slots, empty cup slots, a cleaning basket and a dishwasher labeled on the rig.",
         summary: "O' BARRO is a 7-DoF Kassow cobot (KR1410) working as a bartender's waiter. It serves beer and other drinks, then clears the empty glasses into a basket for the dishwasher. A ceiling camera spots the cups on the bench. The arm fills the empty ones at the beer tap and brings them back, and when nobody is waiting for a drink it loads the used ones into the basket.",
         description: "I rebuilt the robot's control software end to end, from the C++ interface that drives the arm to the automated program that decides when to pour and when to clean. It runs on ROS 2, with MoveIt 2 planning the arm's movements.",
         annotations: [
@@ -112,7 +112,7 @@ export const experienceDetails = {
                 heading: "Seeing the cups",
                 bullets: [
                     "The camera node crops the image to one square per slot and turns each crop into a DINOv3 embedding",
-                    "It compares that embedding with labelled example photos of the same slot using k-nearest neighbours, to tell an empty cup from a full one or no cup at all",
+                    "It compares that embedding with labeled example photos of the same slot using k-nearest neighbors, to tell an empty cup from a full one or no cup at all",
                     "Unclear images, such as a hand in the way, come back as unknown. A slot only changes state after two matching frames in a row",
                     "The node reconnects on its own if the camera drops out, and reports no cups at all until it is back",
                 ],

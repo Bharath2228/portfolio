@@ -1,27 +1,16 @@
-/*================ HERO (ASYMMETRIC SPLIT) ================*/
-/* Message on the left, the real robot cell on the right. */
+/*================ HERO ================*/
 
 .hero {
-    padding-top: clamp(2.5rem, 7vh, 5rem);
+    padding-top: clamp(3.5rem, 14vh, 8.5rem);
 }
 
-.hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    align-items: center;
-    column-gap: clamp(2.5rem, 6vw, 5.5rem);
-}
-
-/* Load-in: text rises, photo fades, in sequence */
-.hero__text > *,
-.hero__media {
+/* Load-in: text rises in sequence */
+.hero__text > * {
     animation: heroRise 0.9s var(--ease-out) both;
 }
 
 .hero__title { animation-delay: 60ms; }
-.hero__sub { animation-delay: 120ms; }
-.hero__actions { animation-delay: 180ms; }
-.hero__media { animation-delay: 120ms; }
+.hero__actions { animation-delay: 120ms; }
 
 @keyframes heroRise {
     from { opacity: 0; transform: translateY(18px); }
@@ -37,19 +26,11 @@
 }
 
 .hero__title {
-    font-size: clamp(3rem, 7vw, 5.25rem);
+    font-size: clamp(3rem, 10vw, 8rem);
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1;
     color: var(--title-color);
-}
-
-.hero__sub {
-    margin-top: 1.5rem;
-    max-width: 30ch;
-    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
-    line-height: 1.5;
-    color: var(--text-color);
 }
 
 .hero__actions {
@@ -80,57 +61,4 @@
 .hero__socials a:hover {
     color: var(--title-color);
     background: var(--chip-color);
-}
-
-/*---------- Photo ----------*/
-.hero__media {
-    position: relative;
-}
-
-.hero__img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    max-height: calc(100dvh - var(--header-height) - 7rem);
-    object-fit: cover;
-    object-position: 50% 30%;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 30px 60px -30px var(--shadow-color);
-}
-
-.hero__caption {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 1rem;
-    margin-top: 0.9rem;
-    font-size: 0.85rem;
-    color: var(--muted-color);
-}
-
-.hero__caption-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-weight: 500;
-    color: var(--title-color);
-    transition: color 0.2s;
-}
-
-.hero__caption-link:hover {
-    color: var(--accent);
-}
-
-/*================ RESPONSIVE ================*/
-@media screen and (max-width: 900px) {
-    .hero__grid {
-        grid-template-columns: minmax(0, 1fr);
-        row-gap: 2.5rem;
-    }
-
-    .hero__img {
-        aspect-ratio: 4 / 3;
-        max-height: none;
-        object-position: 50% 25%;
-    }
 }

@@ -15,7 +15,7 @@ export const featuredProjects = [
         title: "VoxPick: a robot arm that packs orders by voice",
         organisation: "Personal project, May - Dec 2026",
         thumbnail: ArmThumbnail,
-        summary: "Say \"two coffee cans and a tea box\" and a simulated 5-joint arm finds them with a depth camera, picks them up and packs them. Built with ROS 2, MoveIt 2 and a YOLO11 detector I trained myself.",
+        summary: "Say \"two coffee cans and a tea box\" and a simulated 5-joint arm finds them with a depth camera, picks them up and packs them. I built this project to learn motion planning with MoveIt 2, object detection with YOLO11 and task control with Behavior Trees, all in ROS 2.",
         description: "VoxPick understands a spoken order, finds each product on a crowded table and packs it. It grew from a simple arm I built in a course. I designed the rest: the order handling, the vision, the pick planning, and a feedback loop that checks every pick and tries again if it fails.",
         story: voxpickStory,
         techStack: ["ROS 2", "MoveIt 2", "YOLO11", "Behavior Trees", "MoveIt Task Constructor", "OpenCV", "Gazebo", "ros2_control", "tf2", "Alexa Skills Kit", "Docker", "C++", "Python"],
@@ -118,7 +118,7 @@ export const otherProjects = [
         category: "Web",
         description: "Film Vault is a movie browser built in React. The home page shows posters with short synopses, and each film has its own page.",
         features: [
-            "Catalogue page with poster art and synopses",
+            "Catalog page with poster art and synopses",
             "Detail page for each film",
             "Client-side routing with React Router DOM",
         ],
